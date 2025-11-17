@@ -1,17 +1,18 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class ServiceBookingList {
   String? responseCode;
   String? message;
   BookingContent? content;
 
-  ServiceBookingList({this.responseCode, this.message, this.content,});
+  ServiceBookingList({this.responseCode, this.message, this.content});
 
   ServiceBookingList.fromJson(Map<String, dynamic> json) {
     responseCode = json['response_code'];
     message = json['message'];
-    content = json['content'] != null ? BookingContent.fromJson(json['content']) : null;
-
+    content = json['content'] != null
+        ? BookingContent.fromJson(json['content'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -38,17 +39,18 @@ class BookingContent {
   int? to;
   int? total;
 
-  BookingContent(
-      {this.currentPage,
-        this.bookingModel,
-        this.firstPageUrl,
-        this.from,
-        this.lastPage,
-        this.lastPageUrl,
-        this.path,
-        this.perPage,
-        this.to,
-        this.total});
+  BookingContent({
+    this.currentPage,
+    this.bookingModel,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.path,
+    this.perPage,
+    this.to,
+    this.total,
+  });
 
   BookingContent.fromJson(Map<String, dynamic> json) {
     currentPage = json['current_page'];
@@ -109,7 +111,8 @@ class BookingModel {
   List<RepeatBooking>? repeatBookingList;
   bool? isCustomizeBooking;
 
-  BookingModel({this.id,
+  BookingModel({
+    this.id,
     this.readableId,
     this.customerId,
     this.providerId,
@@ -143,9 +146,13 @@ class BookingModel {
     isPaid = json['is_paid'];
     paymentMethod = json['payment_method'];
     transactionId = json['transaction_id'];
-    totalBookingAmount = double.tryParse(json['total_booking_amount'].toString());
-    totalTaxAmount = double.tryParse( json['total_tax_amount'].toString());
-    totalDiscountAmount = double.tryParse(json['total_discount_amount'].toString());
+    totalBookingAmount = double.tryParse(
+      json['total_booking_amount'].toString(),
+    );
+    totalTaxAmount = double.tryParse(json['total_tax_amount'].toString());
+    totalDiscountAmount = double.tryParse(
+      json['total_discount_amount'].toString(),
+    );
     serviceSchedule = json['service_schedule'];
     serviceAddressId = json['service_address_id'];
     createdAt = json['created_at'];
@@ -216,14 +223,14 @@ class RepeatBooking {
   ServiceAddress? serviceAddress;
   Serviceman? serviceman;
   ProviderData? provider;
-  String ? totalCampaignDiscountAmount;
-  String ? totalCouponDiscountAmount;
-  double ? additionalCharge;
+  String? totalCampaignDiscountAmount;
+  String? totalCouponDiscountAmount;
+  double? additionalCharge;
   List<String>? photoEvidence;
   List<String>? photoEvidenceFullPath;
   double? extraFee;
   int? isGuest;
-  double ? totalReferralDiscountAmount;
+  double? totalReferralDiscountAmount;
 
   RepeatBooking({
     this.id,
@@ -271,9 +278,13 @@ class RepeatBooking {
     isPaid = json['is_paid'];
     paymentMethod = json['payment_method'];
     transactionId = json['transaction_id'];
-    totalBookingAmount = double.tryParse(json['total_booking_amount'].toString());
+    totalBookingAmount = double.tryParse(
+      json['total_booking_amount'].toString(),
+    );
     totalTaxAmount = double.tryParse(json['total_tax_amount'].toString());
-    totalDiscountAmount = double.tryParse(json['total_discount_amount'].toString());
+    totalDiscountAmount = double.tryParse(
+      json['total_discount_amount'].toString(),
+    );
     serviceSchedule = json['service_schedule'];
     serviceAddressId = json['service_address_id'];
     createdAt = json['created_at'];
@@ -296,7 +307,6 @@ class RepeatBooking {
     if (json['status_histories'] != null) {
       statusHistories = <StatusHistories>[];
       json['status_histories'].forEach((v) {
-
         statusHistories!.add(StatusHistories.fromJson(v));
       });
     }
@@ -314,12 +324,19 @@ class RepeatBooking {
     serviceman = json['serviceman'] != null
         ? Serviceman.fromJson(json['serviceman'])
         : null;
-    totalCampaignDiscountAmount = json['total_campaign_discount_amount'].toString();
-    totalCouponDiscountAmount =json['total_coupon_discount_amount'].toString();
+    totalCampaignDiscountAmount = json['total_campaign_discount_amount']
+        .toString();
+    totalCouponDiscountAmount = json['total_coupon_discount_amount'].toString();
     additionalCharge = double.tryParse(json['additional_charge'].toString());
-    totalReferralDiscountAmount = double.tryParse(json['total_referral_discount_amount'].toString());
-    photoEvidence = json["evidence_photos"]!=null? json["evidence_photos"].cast<String>(): [];
-    photoEvidenceFullPath = json["evidence_photos_full_path"]!=null? json["evidence_photos_full_path"].cast<String>(): [];
+    totalReferralDiscountAmount = double.tryParse(
+      json['total_referral_discount_amount'].toString(),
+    );
+    photoEvidence = json["evidence_photos"] != null
+        ? json["evidence_photos"].cast<String>()
+        : [];
+    photoEvidenceFullPath = json["evidence_photos_full_path"] != null
+        ? json["evidence_photos_full_path"].cast<String>()
+        : [];
     extraFee = double.tryParse(json["extra_fee"].toString());
     isGuest = int.tryParse(json["is_guest"].toString());
   }
@@ -347,12 +364,14 @@ class RepeatBooking {
       data['detail'] = detail!.map((v) => v.toJson()).toList();
     }
     if (scheduleHistories != null) {
-      data['schedule_histories'] =
-          scheduleHistories!.map((v) => v.toJson()).toList();
+      data['schedule_histories'] = scheduleHistories!
+          .map((v) => v.toJson())
+          .toList();
     }
     if (statusHistories != null) {
-      data['status_histories'] =
-          statusHistories!.map((v) => v.toJson()).toList();
+      data['status_histories'] = statusHistories!
+          .map((v) => v.toJson())
+          .toList();
     }
     if (serviceAddress != null) {
       data['service_address'] = serviceAddress!.toJson();

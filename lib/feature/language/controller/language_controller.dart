@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class LanguageController extends GetxController {
   int _selectIndex = 0;

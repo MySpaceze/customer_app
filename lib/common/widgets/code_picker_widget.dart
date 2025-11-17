@@ -1,4 +1,4 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 import 'package:get/get.dart';
 
 class CodePickerWidget extends StatefulWidget {
@@ -80,71 +80,87 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
   List<CountryCode>? elements = [];
   List<CountryCode>? favoriteElements = [];
 
-  List<CountryCode> getCountryList(){
-    List<Map<String, String>> jsonList = widget.countryList != null? widget.countryList! : [];
-    List<CountryCode> elements =
-    jsonList.map((json) => CountryCode.fromJson(json)).toList();
+  List<CountryCode> getCountryList() {
+    List<Map<String, String>> jsonList = widget.countryList != null
+        ? widget.countryList!
+        : [];
+    List<CountryCode> elements = jsonList
+        .map((json) => CountryCode.fromJson(json))
+        .toList();
     if (widget.comparator != null) {
       elements.sort(widget.comparator);
     }
     if (widget.countryFilter != null && widget.countryFilter!.isNotEmpty) {
-      final uppercaseCustomList =
-      widget.countryFilter!.map((c) => c.toUpperCase()).toList();
+      final uppercaseCustomList = widget.countryFilter!
+          .map((c) => c.toUpperCase())
+          .toList();
       elements = elements
-          .where((c) =>
-      uppercaseCustomList.contains(c.code) ||
-          uppercaseCustomList.contains(c.name) ||
-          uppercaseCustomList.contains(c.dialCode))
+          .where(
+            (c) =>
+                uppercaseCustomList.contains(c.code) ||
+                uppercaseCustomList.contains(c.name) ||
+                uppercaseCustomList.contains(c.dialCode),
+          )
           .toList();
     }
     return elements;
   }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     elements = elements!.map((e) => e.localize(context)).toList();
     _onInit(selectedItem!);
   }
+
   @override
   void didUpdateWidget(CodePickerWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.initialSelection != widget.initialSelection) {
       if (widget.initialSelection != null) {
         selectedItem = elements!.firstWhere(
-                (e) =>
-            (e.code!.toUpperCase() ==
-                widget.initialSelection!.toUpperCase()) ||
-                (e.dialCode == widget.initialSelection) ||
-                (e.name!.toUpperCase() ==
-                    widget.initialSelection!.toUpperCase()),
-            orElse: () => elements![0]);
+          (e) =>
+              (e.code!.toUpperCase() ==
+                  widget.initialSelection!.toUpperCase()) ||
+              (e.dialCode == widget.initialSelection) ||
+              (e.name!.toUpperCase() == widget.initialSelection!.toUpperCase()),
+          orElse: () => elements![0],
+        );
       } else {
         selectedItem = elements![0];
       }
       _onInit(selectedItem!);
     }
   }
+
   @override
   void initState() {
     super.initState();
     elements = getCountryList();
-    if(widget.countryList != null && widget.countryList!.isNotEmpty){
+    if (widget.countryList != null && widget.countryList!.isNotEmpty) {
       if (widget.initialSelection != null) {
         selectedItem = elements!.firstWhere(
-                (e) =>
-            (e.code!.toUpperCase() == widget.initialSelection!.toUpperCase()) ||
-                (e.dialCode == widget.initialSelection) ||
-                (e.name!.toUpperCase() == widget.initialSelection!.toUpperCase()),
-            orElse: () => elements![0]);
+          (e) =>
+              (e.code!.toUpperCase() ==
+                  widget.initialSelection!.toUpperCase()) ||
+              (e.dialCode == widget.initialSelection) ||
+              (e.name!.toUpperCase() == widget.initialSelection!.toUpperCase()),
+          orElse: () => elements![0],
+        );
       } else {
         selectedItem = elements![0];
       }
-      favoriteElements = elements!.where((e) =>
-      widget.favorite!.firstWhereOrNull((f) =>
-      e.code!.toUpperCase() == f.toUpperCase() ||
-          e.dialCode == f ||
-          e.name!.toUpperCase() == f.toUpperCase()) !=
-          null)
+      favoriteElements = elements!
+          .where(
+            (e) =>
+                widget.favorite!.firstWhereOrNull(
+                  (f) =>
+                      e.code!.toUpperCase() == f.toUpperCase() ||
+                      e.dialCode == f ||
+                      e.name!.toUpperCase() == f.toUpperCase(),
+                ) !=
+                null,
+          )
           .toList();
     }
   }
@@ -195,7 +211,9 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
     } else {
       Get.bottomSheet(
         ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.of(Get.context!).size.height * 0.45),
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(Get.context!).size.height * 0.45,
+          ),
           child: SelectionDialog(
             elements!,
             favoriteElements!,
@@ -239,16 +257,19 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
       });
     }
   }
+
   void _publishSelection(CountryCode e) {
     if (widget.onChanged != null) {
       widget.onChanged!(e);
     }
   }
+
   void _onInit(CountryCode e) {
     if (widget.onInit != null) {
       widget.onInit!(e);
     }
   }
+
   @override
   Widget build(BuildContext context) {
     Widget child;
@@ -264,7 +285,9 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
           direction: Axis.horizontal,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            if (widget.showFlagMain != null ? widget.showFlagMain! : widget.showFlag!)
+            if (widget.showFlagMain != null
+                ? widget.showFlagMain!
+                : widget.showFlag!)
               Flexible(
                 flex: 0,
                 fit: widget.alignLeft! ? FlexFit.tight : FlexFit.loose,
@@ -291,16 +314,13 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
                       ? selectedItem!.toCountryStringOnly()
                       : selectedItem.toString(),
                   style:
-                  widget.textStyle ?? Theme.of(context).textTheme.labelLarge,
+                      widget.textStyle ??
+                      Theme.of(context).textTheme.labelLarge,
                   overflow: widget.textOverflow,
                 ),
               ),
             if (widget.showDropDownButton!)
-              const Icon(
-                Icons.arrow_drop_down,
-                color: Colors.grey,
-                size: 35,
-              ),
+              const Icon(Icons.arrow_drop_down, color: Colors.grey, size: 35),
           ],
         ),
       );

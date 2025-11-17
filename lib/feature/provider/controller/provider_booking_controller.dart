@@ -1,16 +1,14 @@
 import 'dart:ui';
 
-import 'package:demandium/api/local/cache_response.dart';
-import 'package:demandium/common/models/api_response_model.dart';
-import 'package:demandium/helper/data_sync_helper.dart';
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/api/local/cache_response.dart';
+import 'package:myspaceze/common/models/api_response_model.dart';
+import 'package:myspaceze/helper/data_sync_helper.dart';
+import 'package:myspaceze/utils/core_export.dart';
 import 'package:get/get.dart';
-
 
 class ProviderBookingController extends GetxController implements GetxService {
   final ProviderBookingRepo providerBookingRepo;
   ProviderBookingController({required this.providerBookingRepo});
-
 
   final bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -21,10 +19,10 @@ class ProviderBookingController extends GetxController implements GetxService {
   ProviderDetailsContent? _providerDetailsContent;
   ProviderDetailsContent? get providerDetailsContent => _providerDetailsContent;
 
-  List<CategoryModelItem> categoryItemList =[];
+  List<CategoryModelItem> categoryItemList = [];
 
   List<ProviderData>? _providerList;
-  List<ProviderData>? get  providerList=> _providerList;
+  List<ProviderData>? get providerList => _providerList;
 
   List<Review>? _reviewList;
   List<Review>? get reviewList => _reviewList;
@@ -32,7 +30,6 @@ class ProviderBookingController extends GetxController implements GetxService {
   Set<Marker> markers = HashSet<Marker>();
   int selectedProviderIndex = 0;
   AutoScrollController? scrollController;
-
 
   ValueNotifier<bool> isTabBarPinnedNotifier = ValueNotifier(false);
 
@@ -42,17 +39,26 @@ class ProviderBookingController extends GetxController implements GetxService {
     }
   }
 
-
   String formatDays(List<String> dayList) {
     if (dayList.isEmpty) {
       return "";
     }
-    List<String> formattedList = dayList.map((day) => day[0].toLowerCase() + day.substring(1)).toList();
+    List<String> formattedList = dayList
+        .map((day) => day[0].toLowerCase() + day.substring(1))
+        .toList();
     if (formattedList.length == 1) {
       return formattedList[0].tr;
     }
     formattedList.sort((a, b) {
-      const daysOfWeek = [ "saturday", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday"];
+      const daysOfWeek = [
+        "saturday",
+        "sunday",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+      ];
       return daysOfWeek.indexOf(a) - daysOfWeek.indexOf(b);
     });
     bool isConsecutive = true;
@@ -65,20 +71,27 @@ class ProviderBookingController extends GetxController implements GetxService {
     if (isConsecutive) {
       return "${formattedList.first.toLowerCase().tr} - ${formattedList.last.toLowerCase().tr}";
     } else {
-
-      List<String> translatedList =[];
+      List<String> translatedList = [];
       for (var element in formattedList) {
         translatedList.add(element.tr);
       }
       return translatedList.join(', ');
     }
   }
+
   String _nextDay(String day) {
-    const daysOfWeek = [ "saturday", "sunday", "monday", "tuesday", "wednesday", "thursday","friday"];
+    const daysOfWeek = [
+      "saturday",
+      "sunday",
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+    ];
     final index = daysOfWeek.indexOf(day);
     return daysOfWeek[(index + 1) % daysOfWeek.length];
   }
-
 
   // Future<void> getProviderList(int offset, bool reload) async {
   //   if (offset != 1 || _providerList == null || reload) {
@@ -164,55 +177,60 @@ class ProviderBookingController extends GetxController implements GetxService {
   //   }
   // }
 
-
-
-
-
   Future<void> getProviderList(int offset, bool reload) async {
-
-    if(offset != 1 || _providerList == null || reload){
-
-      if(reload){
+    if (offset != 1 || _providerList == null || reload) {
+      if (reload) {
         _providerList = null;
       }
 
-      Map<String,dynamic> body={
+      Map<String, dynamic> body = {
         'sort_by': sortBy[selectedSortByIndex],
         'rating': selectedRatingIndex,
       };
 
-      if(selectedCategoryId.isNotEmpty){
+      if (selectedCategoryId.isNotEmpty) {
         body.addAll({'category_ids': selectedCategoryId});
       }
 
-
-      if(offset == 1){
-
-       await  DataSyncHelper.fetchAndSyncData(
-          fetchFromLocal: ()=> providerBookingRepo.getProviderList<CacheResponseData>( offset, body, source: DataSourceEnum.local),
-          fetchFromClient: ()=> providerBookingRepo.getProviderList( offset, body, source: DataSourceEnum.client),
+      if (offset == 1) {
+        await DataSyncHelper.fetchAndSyncData(
+          fetchFromLocal: () =>
+              providerBookingRepo.getProviderList<CacheResponseData>(
+                offset,
+                body,
+                source: DataSourceEnum.local,
+              ),
+          fetchFromClient: () => providerBookingRepo.getProviderList(
+            offset,
+            body,
+            source: DataSourceEnum.client,
+          ),
           onResponse: (data, source) {
             _providerModel = ProviderModel.fromJson(data);
             _providerList = [];
-            _providerList!.addAll(ProviderModel.fromJson(data).content?.data??[]);
+            _providerList!.addAll(
+              ProviderModel.fromJson(data).content?.data ?? [],
+            );
             _calculateDistance();
             update();
           },
         );
-
-      }else{
-        ApiResponseModel response  = await providerBookingRepo.getProviderList(offset,body, source: DataSourceEnum.client);
+      } else {
+        ApiResponseModel response = await providerBookingRepo.getProviderList(
+          offset,
+          body,
+          source: DataSourceEnum.client,
+        );
 
         if (response.response.statusCode == 200) {
-          if(reload){
+          if (reload) {
             _providerList = [];
           }
           _providerModel = ProviderModel.fromJson(response.response.body);
-          if(_providerList != null){
-            _providerList!.addAll(_providerModel?.content?.data??[]);
+          if (_providerList != null) {
+            _providerList!.addAll(_providerModel?.content?.data ?? []);
           }
           _calculateDistance();
-
         } else {
           ApiChecker.checkApi(response.response);
         }
@@ -221,49 +239,68 @@ class ProviderBookingController extends GetxController implements GetxService {
     }
   }
 
-  void _calculateDistance (){
+  void _calculateDistance() {
     _providerList?.forEach((element) {
-      double distance = MapHelper.getDistanceBetweenUserCurrentLocationAndProvider(Get.find<LocationController>().getUserAddress()!, element);
+      double distance =
+          MapHelper.getDistanceBetweenUserCurrentLocationAndProvider(
+            Get.find<LocationController>().getUserAddress()!,
+            element,
+          );
       element.distance = distance;
     });
   }
 
-
-  Future<void> getProviderDetailsData(String providerId, bool reload, {int offSet = 1}) async {
-
-    if(_providerDetailsContent == null || reload){
-      if(reload){
-        categoryItemList =[];
+  Future<void> getProviderDetailsData(
+    String providerId,
+    bool reload, {
+    int offSet = 1,
+  }) async {
+    if (_providerDetailsContent == null || reload) {
+      if (reload) {
+        categoryItemList = [];
         _providerDetailsContent = null;
       }
-      Response response = await providerBookingRepo.getProviderDetails(providerId, offSet);
+      Response response = await providerBookingRepo.getProviderDetails(
+        providerId,
+        offSet,
+      );
       if (response.statusCode == 200) {
-        _providerDetailsContent = ProviderDetails.fromJson(response.body).content;
+        _providerDetailsContent = ProviderDetails.fromJson(
+          response.body,
+        ).content;
 
-        if(_providerDetailsContent!.subCategories!=null || _providerDetailsContent!.subCategories!.isNotEmpty){
+        if (_providerDetailsContent!.subCategories != null ||
+            _providerDetailsContent!.subCategories!.isNotEmpty) {
           for (var subcategory in _providerDetailsContent!.subCategories!) {
             List<Service> serviceList = [];
-            if(subcategory.services!.isNotEmpty){
+            if (subcategory.services!.isNotEmpty) {
               subcategory.services?.forEach((service) {
-                  serviceList.add(service);
+                serviceList.add(service);
               });
 
-              if(serviceList.isNotEmpty){
-                categoryItemList.add(CategoryModelItem(
-                  title: subcategory.name!, serviceList: serviceList,
-                ));
+              if (serviceList.isNotEmpty) {
+                categoryItemList.add(
+                  CategoryModelItem(
+                    title: subcategory.name!,
+                    serviceList: serviceList,
+                  ),
+                );
               }
             }
           }
         }
 
-        if(offSet!=1){
-          _providerDetailsContent?.providerReview?.reviewList?.forEach((element){
+        if (offSet != 1) {
+          _providerDetailsContent?.providerReview?.reviewList?.forEach((
+            element,
+          ) {
             _reviewList?.add(element);
           });
-        }else{
+        } else {
           _reviewList = [];
-          _providerDetailsContent?.providerReview?.reviewList?.forEach((element){
+          _providerDetailsContent?.providerReview?.reviewList?.forEach((
+            element,
+          ) {
             _reviewList?.add(element);
           });
         }
@@ -276,72 +313,110 @@ class ProviderBookingController extends GetxController implements GetxService {
 
   int _apiHitCount = 0;
 
-  Future<void> updateIsFavoriteStatus({ required String providerId,  int? index}) async {
+  Future<void> updateIsFavoriteStatus({
+    required String providerId,
+    int? index,
+  }) async {
+    _apiHitCount++;
+    Response response = await providerBookingRepo.updateIsFavoriteStatus(
+      serviceId: providerId,
+    );
 
-    _apiHitCount ++;
-    Response response = await providerBookingRepo.updateIsFavoriteStatus(serviceId: providerId);
-
-    _apiHitCount --;
+    _apiHitCount--;
     int status;
-    if(response.statusCode == 200 && (response.body['response_code'] == "provider_favorite_store_200" || response.body['response_code'] == "provider_remove_favorite_200")){
-      if(response.body['content']['status'] !=null){
-        status  = response.body['content']['status'];
-        updateProviderIsFavoriteValue(status,providerId);
-        customSnackBar(response.body['message'], type: status == 1 ? ToasterMessageType.success : ToasterMessageType.error);
+    if (response.statusCode == 200 &&
+        (response.body['response_code'] == "provider_favorite_store_200" ||
+            response.body['response_code'] == "provider_remove_favorite_200")) {
+      if (response.body['content']['status'] != null) {
+        status = response.body['content']['status'];
+        updateProviderIsFavoriteValue(status, providerId);
+        customSnackBar(
+          response.body['message'],
+          type: status == 1
+              ? ToasterMessageType.success
+              : ToasterMessageType.error,
+        );
       }
     }
 
-    if(_providerDetailsContent != null && _providerDetailsContent?.provider?.id == providerId){
+    if (_providerDetailsContent != null &&
+        _providerDetailsContent?.provider?.id == providerId) {
       int? status = _providerDetailsContent?.provider?.isFavorite;
       _providerDetailsContent?.provider?.isFavorite = status == 1 ? 0 : 1;
     }
-    if(_apiHitCount ==0){
+    if (_apiHitCount == 0) {
       update();
     }
   }
 
-  void updateProviderIsFavoriteValue(int status, String providerId, {bool shouldUpdate = false, bool fromProviderBooking = true}){
-
-    int? index = _providerList?.indexWhere((element) => element.id == providerId);
-    if(index !=null && index > -1){
+  void updateProviderIsFavoriteValue(
+    int status,
+    String providerId, {
+    bool shouldUpdate = false,
+    bool fromProviderBooking = true,
+  }) {
+    int? index = _providerList?.indexWhere(
+      (element) => element.id == providerId,
+    );
+    if (index != null && index > -1) {
       _providerList?[index].isFavorite = status;
     }
-    Get.find<AdvertisementController>().updateIsFavoriteValue(status, providerId, shouldUpdate: true);
-    if(fromProviderBooking){
-      Get.find<NearbyProviderController>().updateIsFavoriteValue(status, providerId, shouldUpdate: true, fromExploreProviderScreen: false);
-
+    Get.find<AdvertisementController>().updateIsFavoriteValue(
+      status,
+      providerId,
+      shouldUpdate: true,
+    );
+    if (fromProviderBooking) {
+      Get.find<NearbyProviderController>().updateIsFavoriteValue(
+        status,
+        providerId,
+        shouldUpdate: true,
+        fromExploreProviderScreen: false,
+      );
     }
-    if(shouldUpdate){
+    if (shouldUpdate) {
       update();
     }
   }
 
-  void updateServiceIsFavoriteValue(int status, String serviceId, {bool shouldUpdate = false}){
-    if(_providerDetailsContent !=null && _providerDetailsContent?.subCategories != null){
-      for(int categoryIndex = 0; categoryIndex < (_providerDetailsContent?.subCategories?.length ?? 0) ; categoryIndex ++){
-        int? serviceIndex = _providerDetailsContent?.subCategories![categoryIndex].services?.indexWhere((element) => element.id == serviceId);
-        if(serviceIndex !=null && serviceIndex>-1){
-          _providerDetailsContent?.subCategories?[categoryIndex].services?[serviceIndex].isFavorite = status;
+  void updateServiceIsFavoriteValue(
+    int status,
+    String serviceId, {
+    bool shouldUpdate = false,
+  }) {
+    if (_providerDetailsContent != null &&
+        _providerDetailsContent?.subCategories != null) {
+      for (
+        int categoryIndex = 0;
+        categoryIndex < (_providerDetailsContent?.subCategories?.length ?? 0);
+        categoryIndex++
+      ) {
+        int? serviceIndex = _providerDetailsContent
+            ?.subCategories![categoryIndex]
+            .services
+            ?.indexWhere((element) => element.id == serviceId);
+        if (serviceIndex != null && serviceIndex > -1) {
+          _providerDetailsContent
+                  ?.subCategories?[categoryIndex]
+                  .services?[serviceIndex]
+                  .isFavorite =
+              status;
         }
       }
     }
-    if(shouldUpdate){
+    if (shouldUpdate) {
       update();
     }
   }
-
-
 
   /// filter Section
   int selectedRatingIndex = 0;
   int selectedSortByIndex = 0;
 
+  List<String> sortBy = ['asc', "desc"];
 
-
-  List<String> sortBy = ['asc',"desc"];
-
-  List<bool> categoryCheckList =[];
-  List<String> selectedCategoryId =[];
+  List<bool> categoryCheckList = [];
+  List<String> selectedCategoryId = [];
 
   // Future<void> getCategoryList() async {
   //   Response response = await providerBookingRepo.getCategoryList();
@@ -362,177 +437,243 @@ class ProviderBookingController extends GetxController implements GetxService {
   //   update();
   // }
 
-  void updateSortByIndex(int rating){
-    selectedSortByIndex= rating;
+  void updateSortByIndex(int rating) {
+    selectedSortByIndex = rating;
     update();
   }
 
-  void updateRatingIndex(int rating){
-    selectedRatingIndex= rating;
+  void updateRatingIndex(int rating) {
+    selectedRatingIndex = rating;
     update();
   }
 
   void toggleFromCampaignChecked(int index) {
-    List<CategoryModel> categoryList = Get.find<CategoryController>().categoryList ?? [];
+    List<CategoryModel> categoryList =
+        Get.find<CategoryController>().categoryList ?? [];
     categoryCheckList[index] = !categoryCheckList[index];
 
-    if(categoryCheckList[index]==true){
-      if(!selectedCategoryId.contains(categoryList[index].id)){
+    if (categoryCheckList[index] == true) {
+      if (!selectedCategoryId.contains(categoryList[index].id)) {
         selectedCategoryId.add(categoryList[index].id!);
       }
-    }else{
-      if(selectedCategoryId.contains(categoryList[index].id)){
+    } else {
+      if (selectedCategoryId.contains(categoryList[index].id)) {
         selectedCategoryId.remove(categoryList[index].id);
       }
     }
     update();
-
   }
 
-  void resetProviderFilterData({bool shouldUpdate= false}){
-    selectedCategoryId=[];
+  void resetProviderFilterData({bool shouldUpdate = false}) {
+    selectedCategoryId = [];
     categoryCheckList = [];
-    selectedRatingIndex=0;
+    selectedRatingIndex = 0;
     selectedSortByIndex = 0;
 
-    for (var element in Get.find<CategoryController>().categoryList ??[]) {
+    for (var element in Get.find<CategoryController>().categoryList ?? []) {
       categoryCheckList.add(false);
       if (kDebugMode) {
         print(element.name);
       }
     }
-    if(shouldUpdate){
+    if (shouldUpdate) {
       update();
     }
   }
 
-  Future<void> setMarker(GoogleMapController mapController, LatLng initialPosition) async {
-
-    final Uint8List selectedProvider = await convertAssetToUnit8List(Images.selectedProvider,width:  70);
-    final Uint8List unselectedProvider = await  convertAssetToUnit8List(Images.unselectedProvider, width:  60);
-    final Uint8List currentLocationIcon = await  convertAssetToUnit8List(Images.currentLocation, width:  50);
+  Future<void> setMarker(
+    GoogleMapController mapController,
+    LatLng initialPosition,
+  ) async {
+    final Uint8List selectedProvider = await convertAssetToUnit8List(
+      Images.selectedProvider,
+      width: 70,
+    );
+    final Uint8List unselectedProvider = await convertAssetToUnit8List(
+      Images.unselectedProvider,
+      width: 60,
+    );
+    final Uint8List currentLocationIcon = await convertAssetToUnit8List(
+      Images.currentLocation,
+      width: 50,
+    );
 
     // Marker
     markers = HashSet<Marker>();
-    for(int index = 0; index < _providerList!.length; index++) {
-
-      if(_providerList![index].coordinates !=null){
-        markers.add(Marker(
+    for (int index = 0; index < _providerList!.length; index++) {
+      if (_providerList![index].coordinates != null) {
+        markers.add(
+          Marker(
             onTap: () async {
-              _resetMarker(index, mapController, initialPosition, selectedProvider, unselectedProvider, currentLocationIcon);
-              await scrollController!.scrollToIndex(index, preferPosition: AutoScrollPosition.middle);
+              _resetMarker(
+                index,
+                mapController,
+                initialPosition,
+                selectedProvider,
+                unselectedProvider,
+                currentLocationIcon,
+              );
+              await scrollController!.scrollToIndex(
+                index,
+                preferPosition: AutoScrollPosition.middle,
+              );
               await scrollController!.highlight(index);
             },
             markerId: MarkerId('branch_$index'),
-            position: LatLng(_providerList![index].coordinates!.latitude!, _providerList![index].coordinates!.longitude!),
+            position: LatLng(
+              _providerList![index].coordinates!.latitude!,
+              _providerList![index].coordinates!.longitude!,
+            ),
             infoWindow: InfoWindow(title: _providerList![index].companyName),
-            icon:  BitmapDescriptor.bytes(
-              selectedProviderIndex == index ?  selectedProvider : unselectedProvider,
-            )
-        ));
+            icon: BitmapDescriptor.bytes(
+              selectedProviderIndex == index
+                  ? selectedProvider
+                  : unselectedProvider,
+            ),
+          ),
+        );
       }
     }
 
-    markers.add(Marker(
-      onTap: (){
-        mapController.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
-          target:  initialPosition,
-          zoom: 16,
-        )));
-      },
-      markerId: const MarkerId('current_location'),
-      position: initialPosition,
-      infoWindow: InfoWindow(title: "my_location".tr, snippet: ''),
-      icon: BitmapDescriptor.bytes(currentLocationIcon),
-    ));
+    markers.add(
+      Marker(
+        onTap: () {
+          mapController.animateCamera(
+            CameraUpdate.newCameraPosition(
+              CameraPosition(target: initialPosition, zoom: 16),
+            ),
+          );
+        },
+        markerId: const MarkerId('current_location'),
+        position: initialPosition,
+        infoWindow: InfoWindow(title: "my_location".tr, snippet: ''),
+        icon: BitmapDescriptor.bytes(currentLocationIcon),
+      ),
+    );
 
     mapBound(mapController);
-
   }
 
-  void _resetMarker(int index, GoogleMapController mapController, LatLng initialPosition, Uint8List selectedProvider,Uint8List unselectedProvider, Uint8List currentLocationIcon){
+  void _resetMarker(
+    int index,
+    GoogleMapController mapController,
+    LatLng initialPosition,
+    Uint8List selectedProvider,
+    Uint8List unselectedProvider,
+    Uint8List currentLocationIcon,
+  ) {
     selectedProviderIndex = index;
 
     markers = HashSet<Marker>();
-    for(int index = 0; index < _providerList!.length; index++) {
-
-      if(_providerList![index].coordinates !=null){
-        markers.add(Marker(
-          onTap: () async {
-            _resetMarker(index, mapController, initialPosition, selectedProvider, unselectedProvider, currentLocationIcon);
-            await scrollController!.scrollToIndex(index, preferPosition: AutoScrollPosition.middle);
-            await scrollController!.highlight(index);
+    for (int index = 0; index < _providerList!.length; index++) {
+      if (_providerList![index].coordinates != null) {
+        markers.add(
+          Marker(
+            onTap: () async {
+              _resetMarker(
+                index,
+                mapController,
+                initialPosition,
+                selectedProvider,
+                unselectedProvider,
+                currentLocationIcon,
+              );
+              await scrollController!.scrollToIndex(
+                index,
+                preferPosition: AutoScrollPosition.middle,
+              );
+              await scrollController!.highlight(index);
             },
-          markerId: MarkerId('branch_$index'),
-          position: LatLng(_providerList![index].coordinates!.latitude!, _providerList![index].coordinates!.longitude!),
-          infoWindow: InfoWindow(title: _providerList![index].companyName),
-          icon:  BitmapDescriptor.bytes(
-            selectedProviderIndex == index ?  selectedProvider : unselectedProvider,
+            markerId: MarkerId('branch_$index'),
+            position: LatLng(
+              _providerList![index].coordinates!.latitude!,
+              _providerList![index].coordinates!.longitude!,
+            ),
+            infoWindow: InfoWindow(title: _providerList![index].companyName),
+            icon: BitmapDescriptor.bytes(
+              selectedProviderIndex == index
+                  ? selectedProvider
+                  : unselectedProvider,
+            ),
           ),
-        ));
+        );
       }
     }
 
-    markers.add(Marker(
-      onTap: (){
-        mapController.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
-          target:  initialPosition,
-          zoom: 16,
-        )));
-      },
-      markerId: const MarkerId('current_location'),
-      position: initialPosition,
-      infoWindow: InfoWindow(title: "my_location".tr, snippet: ''),
-      icon: BitmapDescriptor.bytes(currentLocationIcon),
-    ));
+    markers.add(
+      Marker(
+        onTap: () {
+          mapController.animateCamera(
+            CameraUpdate.newCameraPosition(
+              CameraPosition(target: initialPosition, zoom: 16),
+            ),
+          );
+        },
+        markerId: const MarkerId('current_location'),
+        position: initialPosition,
+        infoWindow: InfoWindow(title: "my_location".tr, snippet: ''),
+        icon: BitmapDescriptor.bytes(currentLocationIcon),
+      ),
+    );
 
     update();
   }
 
-
-
-  Future<Uint8List> convertAssetToUnit8List(String imagePath, {int width = 50}) async {
+  Future<Uint8List> convertAssetToUnit8List(
+    String imagePath, {
+    int width = 50,
+  }) async {
     ByteData data = await rootBundle.load(imagePath);
-    Codec codec = await instantiateImageCodec(data.buffer.asUint8List(), targetWidth: width);
+    Codec codec = await instantiateImageCodec(
+      data.buffer.asUint8List(),
+      targetWidth: width,
+    );
     FrameInfo fi = await codec.getNextFrame();
-    return (await fi.image.toByteData(format: ImageByteFormat.png))!.buffer.asUint8List();
+    return (await fi.image.toByteData(
+      format: ImageByteFormat.png,
+    ))!.buffer.asUint8List();
   }
-
 
   void mapBound(GoogleMapController controller) async {
     List<LatLng> latLongList = [];
     for (int index = 0; index < _providerList!.length; index++) {
-      if(_providerList![index].coordinates !=null){
-        latLongList.add(LatLng(_providerList![index].coordinates!.latitude!, _providerList![index].coordinates!.longitude!));
+      if (_providerList![index].coordinates != null) {
+        latLongList.add(
+          LatLng(
+            _providerList![index].coordinates!.latitude!,
+            _providerList![index].coordinates!.longitude!,
+          ),
+        );
       }
     }
     await controller.getVisibleRegion();
     Future.delayed(const Duration(milliseconds: 100), () {
-      controller.animateCamera(CameraUpdate.newLatLngBounds(
-        MapHelper.boundsFromLatLngList(latLongList),
-        100.5,
-      ));
+      controller.animateCamera(
+        CameraUpdate.newLatLngBounds(
+          MapHelper.boundsFromLatLngList(latLongList),
+          100.5,
+        ),
+      );
     });
 
     update();
   }
 
-  void updateProviderReviewExpendedStatus({int? index, bool shouldUpdate = true}){
-    if(index  !=null){
+  void updateProviderReviewExpendedStatus({
+    int? index,
+    bool shouldUpdate = true,
+  }) {
+    if (index != null) {
       _reviewList?[index].isExpended = 1;
-      if(shouldUpdate){
+      if (shouldUpdate) {
         update();
       }
-    } else{
-      if(_reviewList !=null && reviewList!.isNotEmpty){
-        for(int index = 0; index < _reviewList!.length ; index ++){
+    } else {
+      if (_reviewList != null && reviewList!.isNotEmpty) {
+        for (int index = 0; index < _reviewList!.length; index++) {
           _reviewList?[index].isExpended = 0;
         }
       }
     }
   }
-
-
-
-
 }

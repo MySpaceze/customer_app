@@ -1,27 +1,31 @@
 import 'package:get/get.dart';
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class EditProfileScreen extends StatefulWidget {
-  const EditProfileScreen({super.key}) ;
+  const EditProfileScreen({super.key});
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
-
   final tooltipController = JustTheController();
 
   @override
   void initState() {
     super.initState();
-    Get.find<UserController>().updateEditProfilePage(EditProfileTabControllerState.generalInfo, shouldUpdate: false);
+    Get.find<UserController>().updateEditProfilePage(
+      EditProfileTabControllerState.generalInfo,
+      shouldUpdate: false,
+    );
     Get.find<UserController>().removeProfileImage();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      endDrawer:ResponsiveHelper.isDesktop(context) ? const MenuDrawer():null,
+      endDrawer: ResponsiveHelper.isDesktop(context)
+          ? const MenuDrawer()
+          : null,
       appBar: CustomAppBar(
         title: 'edit_profile'.tr,
         centerTitle: true,
@@ -37,14 +41,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               length: 2,
               child: Column(
                 children: [
-                  if(!ResponsiveHelper.isMobile(context))
-                    const SizedBox(height: Dimensions.paddingSizeDefault,),
-                  Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                  if (!ResponsiveHelper.isMobile(context))
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Dimensions.paddingSizeDefault,
+                    ),
                     child: DecoratedTabBar(
                       decoration: BoxDecoration(
                         border: Border(
                           bottom: BorderSide(
-                            color: Theme.of(context).colorScheme.primary.withValues(alpha: .3),
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.primary.withValues(alpha: .3),
                             width: 1.0,
                           ),
                         ),
@@ -52,7 +61,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       tabBar: TabBar(
                         unselectedLabelColor: Colors.grey,
                         indicatorColor: Theme.of(context).colorScheme.primary,
-                        labelColor: Get.isDarkMode ? Colors.white : Theme.of(context).primaryColor,
+                        labelColor: Get.isDarkMode
+                            ? Colors.white
+                            : Theme.of(context).primaryColor,
                         labelStyle: robotoMedium,
 
                         tabs: [
@@ -62,26 +73,45 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         onTap: (int index) {
                           switch (index) {
                             case 0:
-                              Get.find<UserController>().updateEditProfilePage(EditProfileTabControllerState.generalInfo);
+                              Get.find<UserController>().updateEditProfilePage(
+                                EditProfileTabControllerState.generalInfo,
+                              );
                               break;
                             case 1:
-                              Get.find<UserController>().updateEditProfilePage(EditProfileTabControllerState.accountIno);
+                              Get.find<UserController>().updateEditProfilePage(
+                                EditProfileTabControllerState.accountIno,
+                              );
                               break;
                           }
                         },
-
                       ),
                     ),
                   ),
-                  (!ResponsiveHelper.isMobile(context)) ? SizedBox(height: Get.height * 0.7,
-                    child: GetBuilder<UserController>(builder: (userController){
-                      return  userController.editProfilePageCurrentState == EditProfileTabControllerState.generalInfo?
-                      EditProfileGeneralInfo(tooltipController: tooltipController,):const EditProfileAccountInfo();
-                    })) : Expanded(
-                      child: TabBarView(children: [
-                        EditProfileGeneralInfo(tooltipController: tooltipController,),
-                        const EditProfileAccountInfo(),
-                  ]))
+                  (!ResponsiveHelper.isMobile(context))
+                      ? SizedBox(
+                          height: Get.height * 0.7,
+                          child: GetBuilder<UserController>(
+                            builder: (userController) {
+                              return userController
+                                          .editProfilePageCurrentState ==
+                                      EditProfileTabControllerState.generalInfo
+                                  ? EditProfileGeneralInfo(
+                                      tooltipController: tooltipController,
+                                    )
+                                  : const EditProfileAccountInfo();
+                            },
+                          ),
+                        )
+                      : Expanded(
+                          child: TabBarView(
+                            children: [
+                              EditProfileGeneralInfo(
+                                tooltipController: tooltipController,
+                              ),
+                              const EditProfileAccountInfo(),
+                            ],
+                          ),
+                        ),
                 ],
               ),
             ),

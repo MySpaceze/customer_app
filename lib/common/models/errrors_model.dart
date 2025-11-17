@@ -1,4 +1,4 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class ErrorsModel {
   String? responseCode;

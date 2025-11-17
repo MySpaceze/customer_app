@@ -1,18 +1,18 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class PostModel {
   String? responseCode;
   String? message;
   PostContent? content;
 
-
   PostModel({this.responseCode, this.message, this.content});
 
   PostModel.fromJson(Map<String, dynamic> json) {
     responseCode = json['response_code'];
     message = json['message'];
-    content =
-    json['content'] != null ? PostContent.fromJson(json['content']) : null;
+    content = json['content'] != null
+        ? PostContent.fromJson(json['content'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -39,17 +39,18 @@ class PostContent {
   int? to;
   int? total;
 
-  PostContent(
-      {this.currentPage,
-        this.data,
-        this.firstPageUrl,
-        this.from,
-        this.lastPage,
-        this.lastPageUrl,
-        this.path,
-        this.perPage,
-        this.to,
-        this.total});
+  PostContent({
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.path,
+    this.perPage,
+    this.to,
+    this.total,
+  });
 
   PostContent.fromJson(Map<String, dynamic> json) {
     currentPage = json['current_page'];
@@ -105,25 +106,25 @@ class MyPostData {
   SubCategory? subCategory;
   BookingModel? booking;
 
-  MyPostData(
-      {this.id,
-        this.serviceDescription,
-        this.bookingSchedule,
-        this.isBooked,
-        this.customerUserId,
-        this.serviceId,
-        this.categoryId,
-        this.subCategoryId,
-        this.serviceAddressId,
-        this.createdAt,
-        this.updatedAt,
-        this.bidsCount,
-        this.additionInstructions,
-        this.service,
-        this.category,
-        this.subCategory,
-        this.booking
-      });
+  MyPostData({
+    this.id,
+    this.serviceDescription,
+    this.bookingSchedule,
+    this.isBooked,
+    this.customerUserId,
+    this.serviceId,
+    this.categoryId,
+    this.subCategoryId,
+    this.serviceAddressId,
+    this.createdAt,
+    this.updatedAt,
+    this.bidsCount,
+    this.additionInstructions,
+    this.service,
+    this.category,
+    this.subCategory,
+    this.booking,
+  });
 
   MyPostData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -144,8 +145,9 @@ class MyPostData {
         additionInstructions!.add(AdditionInstructions.fromJson(v));
       });
     }
-    service =
-    json['service'] != null ? Service.fromJson(json['service']) : null;
+    service = json['service'] != null
+        ? Service.fromJson(json['service'])
+        : null;
     category = json['category'] != null
         ? CategoryModel.fromJson(json['category'])
         : null;
@@ -153,7 +155,7 @@ class MyPostData {
         ? SubCategory.fromJson(json['sub_category'])
         : null;
 
-    booking= json['booking'] != null
+    booking = json['booking'] != null
         ? BookingModel.fromJson(json['booking'])
         : null;
   }
@@ -173,8 +175,9 @@ class MyPostData {
     data['updated_at'] = updatedAt;
     data['bids_count'] = bidsCount;
     if (additionInstructions != null) {
-      data['addition_instructions'] =
-          additionInstructions!.map((v) => v.toJson()).toList();
+      data['addition_instructions'] = additionInstructions!
+          .map((v) => v.toJson())
+          .toList();
     }
     if (service != null) {
       data['service'] = service!.toJson();
@@ -199,8 +202,13 @@ class AdditionInstructions {
   String? createdAt;
   String? updatedAt;
 
-  AdditionInstructions(
-      {this.id, this.details, this.postId, this.createdAt, this.updatedAt});
+  AdditionInstructions({
+    this.id,
+    this.details,
+    this.postId,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   AdditionInstructions.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -220,4 +228,3 @@ class AdditionInstructions {
     return data;
   }
 }
-

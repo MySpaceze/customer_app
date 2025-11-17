@@ -1,5 +1,5 @@
-import 'package:demandium/helper/extension_helper.dart';
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/helper/extension_helper.dart';
+import 'package:myspaceze/utils/core_export.dart';
 import 'package:get/get.dart';
 
 class BookingStatusButtonWidget extends StatelessWidget {
@@ -9,12 +9,18 @@ class BookingStatusButtonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeTine, horizontal: Dimensions.paddingSizeEight),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(3),
-        color: context.customThemeColors.buttonBackgroundColorMap[bookingStatus],
+      padding: const EdgeInsets.symmetric(
+        vertical: Dimensions.paddingSizeTine,
+        horizontal: Dimensions.paddingSizeEight,
       ),
-      child: Text(bookingStatus?.tr ?? "",
-        style:robotoMedium.copyWith(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(3),
+        color:
+            context.customThemeColors.buttonBackgroundColorMap[bookingStatus],
+      ),
+      child: Text(
+        bookingStatus?.tr ?? "",
+        style: robotoMedium.copyWith(
           fontWeight: FontWeight.w500,
           fontSize: Dimensions.fontSizeSmall,
           color: context.customThemeColors.buttonTextColorMap[bookingStatus],

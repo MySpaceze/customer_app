@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:demandium/feature/booking/widget/timeline/indicator_theme.dart';
+import 'package:myspaceze/feature/booking/widget/timeline/indicator_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'connector_theme.dart';
@@ -21,11 +21,7 @@ class TimelineTheme extends StatelessWidget {
   /// Applies the given theme [data] to [child].
   ///
   /// The [data] and [child] arguments must not be null.
-  const TimelineTheme({
-    super.key,
-    required this.data,
-    required this.child,
-  });
+  const TimelineTheme({super.key, required this.data, required this.child});
 
   /// Specifies the direction for descendant widgets.
   final TimelineThemeData data;
@@ -71,8 +67,8 @@ class TimelineTheme extends StatelessWidget {
   /// }
   /// ```
   static TimelineThemeData of(BuildContext context) {
-    final inheritedTheme =
-        context.dependOnInheritedWidgetOfExactType<_InheritedTheme>();
+    final inheritedTheme = context
+        .dependOnInheritedWidgetOfExactType<_InheritedTheme>();
     return inheritedTheme?.theme.data ?? _kFallbackTheme;
   }
 
@@ -80,10 +76,7 @@ class TimelineTheme extends StatelessWidget {
   Widget build(BuildContext context) {
     return _InheritedTheme(
       theme: this,
-      child: IndicatorTheme(
-        data: data.indicatorTheme,
-        child: child,
-      ),
+      child: IndicatorTheme(data: data.indicatorTheme, child: child),
     );
   }
 
@@ -91,22 +84,20 @@ class TimelineTheme extends StatelessWidget {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(
-        DiagnosticsProperty<TimelineThemeData>('data', data, showName: false));
+      DiagnosticsProperty<TimelineThemeData>('data', data, showName: false),
+    );
   }
 }
 
 class _InheritedTheme extends InheritedTheme {
-  const _InheritedTheme({
-    required this.theme,
-    required super.child,
-  });
+  const _InheritedTheme({required this.theme, required super.child});
 
   final TimelineTheme theme;
 
   @override
   Widget wrap(BuildContext context, Widget child) {
-    final ancestorTheme =
-        context.findAncestorWidgetOfExactType<_InheritedTheme>();
+    final ancestorTheme = context
+        .findAncestorWidgetOfExactType<_InheritedTheme>();
     return identical(this, ancestorTheme)
         ? child
         : TimelineTheme(data: theme.data, child: child);
@@ -116,10 +107,8 @@ class _InheritedTheme extends InheritedTheme {
   bool updateShouldNotify(_InheritedTheme old) => theme.data != old.theme.data;
 }
 
-
 @immutable
 class TimelineThemeData with Diagnosticable {
-
   factory TimelineThemeData({
     Axis? direction,
     Color? color,
@@ -160,16 +149,11 @@ class TimelineThemeData with Diagnosticable {
     required this.connectorTheme,
   });
 
+  factory TimelineThemeData.vertical() =>
+      TimelineThemeData(direction: Axis.vertical);
 
-  factory TimelineThemeData.vertical() => TimelineThemeData(
-        direction: Axis.vertical,
-      );
-
-
-  factory TimelineThemeData.horizontal() => TimelineThemeData(
-        direction: Axis.horizontal,
-      );
-
+  factory TimelineThemeData.horizontal() =>
+      TimelineThemeData(direction: Axis.horizontal);
 
   final Axis direction;
   final Color color;
@@ -201,51 +185,92 @@ class TimelineThemeData with Diagnosticable {
   }
 
   static TimelineThemeData lerp(
-      TimelineThemeData a, TimelineThemeData b, double t) {
+    TimelineThemeData a,
+    TimelineThemeData b,
+    double t,
+  ) {
     return TimelineThemeData.raw(
       direction: t < 0.5 ? a.direction : b.direction,
       color: Color.lerp(a.color, b.color, t)!,
       nodePosition: lerpDouble(a.nodePosition, b.nodePosition, t)!,
       nodeItemOverlap: t < 0.5 ? a.nodeItemOverlap : b.nodeItemOverlap,
-      indicatorPosition:
-          lerpDouble(a.indicatorPosition, b.indicatorPosition, t)!,
-      indicatorTheme:
-          IndicatorThemeData.lerp(a.indicatorTheme, b.indicatorTheme, t),
-      connectorTheme:
-          ConnectorThemeData.lerp(a.connectorTheme, b.connectorTheme, t),
+      indicatorPosition: lerpDouble(
+        a.indicatorPosition,
+        b.indicatorPosition,
+        t,
+      )!,
+      indicatorTheme: IndicatorThemeData.lerp(
+        a.indicatorTheme,
+        b.indicatorTheme,
+        t,
+      ),
+      connectorTheme: ConnectorThemeData.lerp(
+        a.connectorTheme,
+        b.connectorTheme,
+        t,
+      ),
     );
   }
-
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     final defaultData = TimelineThemeData.fallback();
     properties
-      ..add(DiagnosticsProperty<Axis>('direction', direction,
-          defaultValue: defaultData.direction, level: DiagnosticLevel.debug))
-      ..add(ColorProperty('color', color,
-          defaultValue: defaultData.color, level: DiagnosticLevel.debug))
-      ..add(DoubleProperty('nodePosition', nodePosition,
-          defaultValue: defaultData.nodePosition, level: DiagnosticLevel.debug))
-      ..add(FlagProperty('nodeItemOverlap',
-          value: nodeItemOverlap, ifTrue: 'overlap connector and indicator'))
-      ..add(DoubleProperty('indicatorPosition', indicatorPosition,
+      ..add(
+        DiagnosticsProperty<Axis>(
+          'direction',
+          direction,
+          defaultValue: defaultData.direction,
+          level: DiagnosticLevel.debug,
+        ),
+      )
+      ..add(
+        ColorProperty(
+          'color',
+          color,
+          defaultValue: defaultData.color,
+          level: DiagnosticLevel.debug,
+        ),
+      )
+      ..add(
+        DoubleProperty(
+          'nodePosition',
+          nodePosition,
+          defaultValue: defaultData.nodePosition,
+          level: DiagnosticLevel.debug,
+        ),
+      )
+      ..add(
+        FlagProperty(
+          'nodeItemOverlap',
+          value: nodeItemOverlap,
+          ifTrue: 'overlap connector and indicator',
+        ),
+      )
+      ..add(
+        DoubleProperty(
+          'indicatorPosition',
+          indicatorPosition,
           defaultValue: defaultData.indicatorPosition,
-          level: DiagnosticLevel.debug))
-      ..add(DiagnosticsProperty<IndicatorThemeData>(
-        'indicatorTheme',
-        indicatorTheme,
-        defaultValue: defaultData.indicatorTheme,
-        level: DiagnosticLevel.debug,
-      ))
-      ..add(DiagnosticsProperty<ConnectorThemeData>(
-        'connectorTheme',
-        connectorTheme,
-        defaultValue: defaultData.connectorTheme,
-        level: DiagnosticLevel.debug,
-      ));
+          level: DiagnosticLevel.debug,
+        ),
+      )
+      ..add(
+        DiagnosticsProperty<IndicatorThemeData>(
+          'indicatorTheme',
+          indicatorTheme,
+          defaultValue: defaultData.indicatorTheme,
+          level: DiagnosticLevel.debug,
+        ),
+      )
+      ..add(
+        DiagnosticsProperty<ConnectorThemeData>(
+          'connectorTheme',
+          connectorTheme,
+          defaultValue: defaultData.connectorTheme,
+          level: DiagnosticLevel.debug,
+        ),
+      );
   }
-
-
 }

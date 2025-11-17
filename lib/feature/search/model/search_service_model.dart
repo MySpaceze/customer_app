@@ -1,19 +1,18 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class SearchServiceModel {
   String? responseCode;
   String? message;
   Content? content;
 
-
   SearchServiceModel({this.responseCode, this.message, this.content});
 
   SearchServiceModel.fromJson(Map<String, dynamic> json) {
     responseCode = json['response_code'];
     message = json['message'];
-    content =
-    json['content'] != null ? Content.fromJson(json['content']) : null;
-
+    content = json['content'] != null
+        ? Content.fromJson(json['content'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -57,4 +56,3 @@ class Content {
     return data;
   }
 }
-

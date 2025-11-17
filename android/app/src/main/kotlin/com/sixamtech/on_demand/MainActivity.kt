@@ -1,4 +1,4 @@
-package com.sixamtech.demandium.user
+package com.sixamtech.myspaceze.user
 
 import io.flutter.embedding.android.FlutterActivity
 

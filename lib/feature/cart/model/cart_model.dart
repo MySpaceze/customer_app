@@ -1,5 +1,5 @@
-import 'package:demandium/feature/provider/model/provider_model.dart';
-import 'package:demandium/feature/service/model/service_model.dart';
+import 'package:myspaceze/feature/provider/model/provider_model.dart';
+import 'package:myspaceze/feature/service/model/service_model.dart';
 
 class CartModel {
   String? _id;
@@ -21,43 +21,41 @@ class CartModel {
   ProviderData? _provider;
 
   CartModel(
-      String id,
-      String serviceId,
-      String categoryId,
-      String subCategoryId,
-      String variantKey,
-      num serviceCost,
-      int quantity,
-      num discountAmount,
-      num campaignDiscountAmount,
-      num couponDiscountAmount,
-      num referralDiscountAmount,
-      String? couponCode,
-      int? couponRemainingUses,
-      num taxAmount,
-      num totalCost,
-      Service service,
-      {
-        ProviderData? provider
-      })
-  {
-  _id = id;
-  _serviceId = serviceId;
-  _categoryId = categoryId;
-  _subCategoryId = subCategoryId;
-  _variantKey = variantKey;
-  _serviceCost = serviceCost;
-  _quantity = quantity;
-  _discountAmount = discountAmount;
-  _campaignDiscountAmount = campaignDiscountAmount;
-  _couponDiscountAmount = couponDiscountAmount;
-  _referralDiscountAmount = referralDiscountAmount;
-  _couponCode = couponCode;
-  _couponRemainingUses = couponRemainingUses;
-  _taxAmount = taxAmount;
-  _totalCost = totalCost;
-  _service = service;
-  _provider = provider;
+    String id,
+    String serviceId,
+    String categoryId,
+    String subCategoryId,
+    String variantKey,
+    num serviceCost,
+    int quantity,
+    num discountAmount,
+    num campaignDiscountAmount,
+    num couponDiscountAmount,
+    num referralDiscountAmount,
+    String? couponCode,
+    int? couponRemainingUses,
+    num taxAmount,
+    num totalCost,
+    Service service, {
+    ProviderData? provider,
+  }) {
+    _id = id;
+    _serviceId = serviceId;
+    _categoryId = categoryId;
+    _subCategoryId = subCategoryId;
+    _variantKey = variantKey;
+    _serviceCost = serviceCost;
+    _quantity = quantity;
+    _discountAmount = discountAmount;
+    _campaignDiscountAmount = campaignDiscountAmount;
+    _couponDiscountAmount = couponDiscountAmount;
+    _referralDiscountAmount = referralDiscountAmount;
+    _couponCode = couponCode;
+    _couponRemainingUses = couponRemainingUses;
+    _taxAmount = taxAmount;
+    _totalCost = totalCost;
+    _service = service;
+    _provider = provider;
   }
 
   String get id => _id!;
@@ -86,15 +84,15 @@ class CartModel {
   set quantity(int qty) => _quantity = qty;
 
   CartModel copyWith({String? id, int? quantity}) {
-    if(id != null) {
+    if (id != null) {
       _id = id;
     }
 
-    if(quantity != null) {
+    if (quantity != null) {
       _quantity = quantity;
     }
     return this;
-}
+  }
 
   CartModel.fromJson(Map<String, dynamic> json) {
     _id = json['id'];
@@ -107,14 +105,19 @@ class CartModel {
     _discountAmount = json['discount_amount'];
     _campaignDiscountAmount = json['campaign_discount'];
     _couponDiscountAmount = json['coupon_discount'];
-    _referralDiscountAmount = double.tryParse(json['referral_discount'].toString());
+    _referralDiscountAmount = double.tryParse(
+      json['referral_discount'].toString(),
+    );
     _couponCode = json['coupon_code'];
     _couponRemainingUses = int.tryParse(json['remaining_uses'].toString());
     _taxAmount = json['tax_amount'];
     _totalCost = json['total_cost'];
-    _service = json['service'] != null ? Service.fromJson(json['service']) : null;
-    _provider = (json['provider'] != null ? ProviderData.fromJson(json['provider']) : null);
-
+    _service = json['service'] != null
+        ? Service.fromJson(json['service'])
+        : null;
+    _provider = (json['provider'] != null
+        ? ProviderData.fromJson(json['provider'])
+        : null);
   }
 
   Map<String, dynamic> toJson() {

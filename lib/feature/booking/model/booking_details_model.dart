@@ -1,5 +1,5 @@
-import 'package:demandium/common/models/user_model.dart';
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/common/models/user_model.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class BookingDetailsModel {
   String? responseCode;
@@ -11,7 +11,9 @@ class BookingDetailsModel {
   BookingDetailsModel.fromJson(Map<String, dynamic> json) {
     responseCode = json['response_code'];
     message = json['message'];
-    content = json['content'] != null ? BookingDetailsContent.fromJson(json['content']) : null;
+    content = json['content'] != null
+        ? BookingDetailsContent.fromJson(json['content'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -59,8 +61,8 @@ class BookingDetailsContent {
   List<String>? photoEvidence;
   List<String>? photoEvidenceFullPath;
   double? extraFee;
-  double ? additionalCharge;
-  double ? totalReferralDiscountAmount;
+  double? additionalCharge;
+  double? totalReferralDiscountAmount;
   int? isRepeatBooking;
   String? time;
   String? startDate;
@@ -70,7 +72,7 @@ class BookingDetailsContent {
   List<String>? weekNames;
   int? completedCount;
   int? canceledCount;
-  RepeatBooking ? nextService;
+  RepeatBooking? nextService;
   List<RepeatBooking>? repeatBookingList;
   List<RepeatHistory>? repeatEditHistory;
   BookingDetailsContent? subBooking;
@@ -82,64 +84,63 @@ class BookingDetailsContent {
   String? serviceLocation;
   bool? isCustomizeBooking;
 
-
-  BookingDetailsContent(
-      {this.id,
-        this.readableId,
-        this.customerId,
-        this.providerId,
-        this.zoneId,
-        this.bookingStatus,
-        this.isPaid,
-        this.paymentMethod,
-        this.transactionId,
-        this.totalBookingAmount,
-        this.totalTaxAmount,
-        this.totalDiscountAmount,
-        this.serviceSchedule,
-        this.serviceAddressId,
-        this.createdAt,
-        this.updatedAt,
-        this.categoryId,
-        this.subCategoryId,
-        this.bookingDetails,
-        this.scheduleHistories,
-        this.statusHistories,
-        this.partialPayments,
-        this.serviceAddress,
-        this.customer,
-        this.provider,
-        this.serviceman,
-        this.totalCampaignDiscountAmount,
-        this.totalCouponDiscountAmount,
-        this.bookingOtp,
-        this.photoEvidence,
-        this.photoEvidenceFullPath,
-        this.extraFee,
-        this.additionalCharge,
-        this.totalReferralDiscountAmount,
-        this.time,
-        this.startDate,
-        this.endDate,
-        this.totalCount,
-        this.bookingType,
-        this.completedCount,
-        this.canceledCount,
-        this.nextService,
-        this.isRepeatBooking,
-        this.weekNames,
-        this.repeatBookingList,
-        this.subBooking,
-        this.repeatEditHistory,
-        this.bookingId,
-        this.bookingOfflinePayment,
-        this.offlinePaymentId,
-        this.offlinePaymentStatus,
-        this.offlinePaymentDeniedNote,
-        this.offlinePaymentMethodName,
-        this.serviceLocation,
-        this.isCustomizeBooking,
-      });
+  BookingDetailsContent({
+    this.id,
+    this.readableId,
+    this.customerId,
+    this.providerId,
+    this.zoneId,
+    this.bookingStatus,
+    this.isPaid,
+    this.paymentMethod,
+    this.transactionId,
+    this.totalBookingAmount,
+    this.totalTaxAmount,
+    this.totalDiscountAmount,
+    this.serviceSchedule,
+    this.serviceAddressId,
+    this.createdAt,
+    this.updatedAt,
+    this.categoryId,
+    this.subCategoryId,
+    this.bookingDetails,
+    this.scheduleHistories,
+    this.statusHistories,
+    this.partialPayments,
+    this.serviceAddress,
+    this.customer,
+    this.provider,
+    this.serviceman,
+    this.totalCampaignDiscountAmount,
+    this.totalCouponDiscountAmount,
+    this.bookingOtp,
+    this.photoEvidence,
+    this.photoEvidenceFullPath,
+    this.extraFee,
+    this.additionalCharge,
+    this.totalReferralDiscountAmount,
+    this.time,
+    this.startDate,
+    this.endDate,
+    this.totalCount,
+    this.bookingType,
+    this.completedCount,
+    this.canceledCount,
+    this.nextService,
+    this.isRepeatBooking,
+    this.weekNames,
+    this.repeatBookingList,
+    this.subBooking,
+    this.repeatEditHistory,
+    this.bookingId,
+    this.bookingOfflinePayment,
+    this.offlinePaymentId,
+    this.offlinePaymentStatus,
+    this.offlinePaymentDeniedNote,
+    this.offlinePaymentMethodName,
+    this.serviceLocation,
+    this.isCustomizeBooking,
+  });
 
   BookingDetailsContent.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -152,9 +153,13 @@ class BookingDetailsContent {
     isPaid = json['is_paid'];
     paymentMethod = json['payment_method'];
     transactionId = json['transaction_id'];
-    totalBookingAmount = double.tryParse(json['total_booking_amount'].toString());
+    totalBookingAmount = double.tryParse(
+      json['total_booking_amount'].toString(),
+    );
     totalTaxAmount = double.tryParse(json['total_tax_amount'].toString());
-    totalDiscountAmount = double.tryParse(json['total_discount_amount'].toString());
+    totalDiscountAmount = double.tryParse(
+      json['total_discount_amount'].toString(),
+    );
     serviceSchedule = json['service_schedule'];
     serviceAddressId = json['service_address_id'];
     createdAt = json['created_at'];
@@ -176,7 +181,6 @@ class BookingDetailsContent {
     if (json['status_histories'] != null) {
       statusHistories = <StatusHistories>[];
       json['status_histories'].forEach((v) {
-
         statusHistories!.add(StatusHistories.fromJson(v));
       });
     }
@@ -200,14 +204,24 @@ class BookingDetailsContent {
     serviceman = json['serviceman'] != null
         ? Serviceman.fromJson(json['serviceman'])
         : null;
-    totalCampaignDiscountAmount = double.tryParse(json['total_campaign_discount_amount'].toString());
-    totalCouponDiscountAmount = double.tryParse(json['total_coupon_discount_amount'].toString());
+    totalCampaignDiscountAmount = double.tryParse(
+      json['total_campaign_discount_amount'].toString(),
+    );
+    totalCouponDiscountAmount = double.tryParse(
+      json['total_coupon_discount_amount'].toString(),
+    );
     bookingOtp = json["booking_otp"].toString();
-    photoEvidence = json["evidence_photos"]!=null? json["evidence_photos"].cast<String>(): [];
-    photoEvidenceFullPath = json["evidence_photos_full_path"]!=null? json["evidence_photos_full_path"].cast<String>(): [];
+    photoEvidence = json["evidence_photos"] != null
+        ? json["evidence_photos"].cast<String>()
+        : [];
+    photoEvidenceFullPath = json["evidence_photos_full_path"] != null
+        ? json["evidence_photos_full_path"].cast<String>()
+        : [];
     extraFee = double.tryParse(json["extra_fee"].toString());
     additionalCharge = double.tryParse(json['additional_charge'].toString());
-    totalReferralDiscountAmount = double.tryParse(json['total_referral_discount_amount'].toString());
+    totalReferralDiscountAmount = double.tryParse(
+      json['total_referral_discount_amount'].toString(),
+    );
     isRepeatBooking = int.tryParse(json['is_repeated'].toString());
     time = json['time'];
     startDate = json['startDate'];
@@ -237,8 +251,8 @@ class BookingDetailsContent {
         : null;
     if (json['booking_offline_payment'] != null) {
       bookingOfflinePayment = <BookingOfflinePayment>[];
-      json['booking_offline_payment'].forEach((v) { bookingOfflinePayment!.add(
-          BookingOfflinePayment.fromJson(v));
+      json['booking_offline_payment'].forEach((v) {
+        bookingOfflinePayment!.add(BookingOfflinePayment.fromJson(v));
       });
     }
     offlinePaymentId = json['offline_payment_id'];
@@ -273,17 +287,20 @@ class BookingDetailsContent {
       data['detail'] = bookingDetails!.map((v) => v.toJson()).toList();
     }
     if (scheduleHistories != null) {
-      data['schedule_histories'] =
-          scheduleHistories!.map((v) => v.toJson()).toList();
+      data['schedule_histories'] = scheduleHistories!
+          .map((v) => v.toJson())
+          .toList();
     }
     if (statusHistories != null) {
-      data['status_histories'] =
-          statusHistories!.map((v) => v.toJson()).toList();
+      data['status_histories'] = statusHistories!
+          .map((v) => v.toJson())
+          .toList();
     }
 
     if (partialPayments != null) {
-      data['booking_partial_payments'] =
-          partialPayments!.map((v) => v.toJson()).toList();
+      data['booking_partial_payments'] = partialPayments!
+          .map((v) => v.toJson())
+          .toList();
     }
     if (serviceAddress != null) {
       data['service_address'] = serviceAddress!.toJson();
@@ -310,7 +327,6 @@ class BookingDetailsContent {
 }
 
 class ItemService {
-
   String? bookingId;
   String? serviceId;
   String? serviceName;
@@ -330,23 +346,22 @@ class ItemService {
     quantity = value.quantity;
   }
 
-
-  ItemService(
-      {
-        this.bookingId,
-        this.serviceId,
-        this.serviceName,
-        this.variantKey,
-        this.serviceCost,
-        this.quantity,
-        this.discountAmount,
-        this.taxAmount,
-        this.totalCost,
-        this.createdAt,
-        this.updatedAt,
-        this.service,
-        this.campaignDiscountAmount,
-        this.overallCouponDiscountAmount,});
+  ItemService({
+    this.bookingId,
+    this.serviceId,
+    this.serviceName,
+    this.variantKey,
+    this.serviceCost,
+    this.quantity,
+    this.discountAmount,
+    this.taxAmount,
+    this.totalCost,
+    this.createdAt,
+    this.updatedAt,
+    this.service,
+    this.campaignDiscountAmount,
+    this.overallCouponDiscountAmount,
+  });
 
   ItemService.fromJson(Map<String, dynamic> json) {
     bookingId = json['booking_id'];
@@ -360,9 +375,15 @@ class ItemService {
     totalCost = double.tryParse(json['total_cost'].toString());
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    campaignDiscountAmount = double.tryParse(json['campaign_discount_amount'].toString());
-    service = json['service'] != null ? Service.fromJson(json['service']) : null;
-    overallCouponDiscountAmount = double.tryParse(json['overall_coupon_discount_amount'].toString());
+    campaignDiscountAmount = double.tryParse(
+      json['campaign_discount_amount'].toString(),
+    );
+    service = json['service'] != null
+        ? Service.fromJson(json['service'])
+        : null;
+    overallCouponDiscountAmount = double.tryParse(
+      json['overall_coupon_discount_amount'].toString(),
+    );
   }
 
   Map<String, dynamic> toJson() {
@@ -395,14 +416,15 @@ class ScheduleHistories {
   String? updatedAt;
   User? user;
 
-  ScheduleHistories(
-      {this.id,
-        this.bookingId,
-        this.changedBy,
-        this.schedule,
-        this.createdAt,
-        this.updatedAt,
-        this.user});
+  ScheduleHistories({
+    this.id,
+    this.bookingId,
+    this.changedBy,
+    this.schedule,
+    this.createdAt,
+    this.updatedAt,
+    this.user,
+  });
 
   ScheduleHistories.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -439,15 +461,16 @@ class StatusHistories {
   String? updatedAt;
   User? user;
 
-  StatusHistories(
-      {this.id,
-        this.bookingId,
-        this.changedBy,
-        this.bookingStatus,
-        this.schedule,
-        this.createdAt,
-        this.updatedAt,
-        this.user});
+  StatusHistories({
+    this.id,
+    this.bookingId,
+    this.changedBy,
+    this.bookingStatus,
+    this.schedule,
+    this.createdAt,
+    this.updatedAt,
+    this.user,
+  });
 
   StatusHistories.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -484,15 +507,14 @@ class Serviceman {
   String? updatedAt;
   User? user;
 
-
-  Serviceman(
-      {this.id,
-        this.providerId,
-        this.userId,
-        this.createdAt,
-        this.updatedAt,
-        this.user,
-      });
+  Serviceman({
+    this.id,
+    this.providerId,
+    this.userId,
+    this.createdAt,
+    this.updatedAt,
+    this.user,
+  });
 
   Serviceman.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -517,8 +539,6 @@ class Serviceman {
   }
 }
 
-
-
 class ServiceAddress {
   int? id;
   String? userId;
@@ -536,22 +556,23 @@ class ServiceAddress {
   String? contactPersonNumber;
   String? addressLabel;
 
-  ServiceAddress(
-      {this.id,
-        this.userId,
-        this.lat,
-        this.lon,
-        this.city,
-        this.street,
-        this.zipCode,
-        this.country,
-        this.address,
-        this.createdAt,
-        this.updatedAt,
-        this.addressType,
-        this.contactPersonName,
-        this.contactPersonNumber,
-        this.addressLabel});
+  ServiceAddress({
+    this.id,
+    this.userId,
+    this.lat,
+    this.lon,
+    this.city,
+    this.street,
+    this.zipCode,
+    this.country,
+    this.address,
+    this.createdAt,
+    this.updatedAt,
+    this.addressType,
+    this.contactPersonName,
+    this.contactPersonNumber,
+    this.addressLabel,
+  });
 
   ServiceAddress.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -601,14 +622,15 @@ class PartialPayment {
   String? createdAt;
   String? updatedAt;
 
-  PartialPayment(
-      {this.id,
-        this.bookingId,
-        this.paidWith,
-        this.paidAmount,
-        this.dueAmount,
-        this.createdAt,
-        this.updatedAt});
+  PartialPayment({
+    this.id,
+    this.bookingId,
+    this.paidWith,
+    this.paidAmount,
+    this.dueAmount,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   PartialPayment.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -650,7 +672,8 @@ class RepeatHistory {
   String? updatedAt;
   List<RepeatHistoryLog>? repeatHistoryLogs;
 
-  RepeatHistory({this.id,
+  RepeatHistory({
+    this.id,
     this.bookingId,
     this.bookingRepeatId,
     this.bookingRepeatDetailsId,
@@ -664,7 +687,7 @@ class RepeatHistory {
     this.totalBookingAmount,
     this.totalDiscountAmount,
     this.totalTaxAmount,
-    this.extraFee
+    this.extraFee,
   });
 
   RepeatHistory.fromJson(Map<String, dynamic> json) {
@@ -678,9 +701,13 @@ class RepeatHistory {
     isMultiple = int.tryParse(json['is_multiple'].toString());
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    totalBookingAmount = double.tryParse(json['total_booking_amount'].toString());
+    totalBookingAmount = double.tryParse(
+      json['total_booking_amount'].toString(),
+    );
     totalTaxAmount = double.tryParse(json['total_tax_amount'].toString());
-    totalDiscountAmount = double.tryParse(json['total_discount_amount'].toString());
+    totalDiscountAmount = double.tryParse(
+      json['total_discount_amount'].toString(),
+    );
     extraFee = double.tryParse(json['extra_fee'].toString());
     if (json['log_details'] != null) {
       repeatHistoryLogs = <RepeatHistoryLog>[];
@@ -717,16 +744,17 @@ class RepeatHistoryLog {
   double? totalCost;
   String? repeatDetailsId;
 
-  RepeatHistoryLog(
-      {this.serviceId,
-        this.quantity,
-        this.variantKey,
-        this.serviceName,
-        this.serviceCost,
-        this.discountAmount,
-        this.taxAmount,
-        this.totalCost,
-        this.repeatDetailsId});
+  RepeatHistoryLog({
+    this.serviceId,
+    this.quantity,
+    this.variantKey,
+    this.serviceName,
+    this.serviceCost,
+    this.discountAmount,
+    this.taxAmount,
+    this.totalCost,
+    this.repeatDetailsId,
+  });
 
   RepeatHistoryLog.fromJson(Map<String, dynamic> json) {
     serviceId = json['service_id'];
@@ -768,7 +796,6 @@ class BookingOfflinePayment {
     }
   }
 
-
   BookingOfflinePayment.fromJson(Map<String, dynamic> json) {
     key = json['key'];
     value = json['value'];
@@ -781,9 +808,3 @@ class BookingOfflinePayment {
     return data;
   }
 }
-
-
-
-
-
-

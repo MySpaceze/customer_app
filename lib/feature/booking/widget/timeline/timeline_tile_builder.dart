@@ -1,38 +1,26 @@
-import 'package:demandium/feature/booking/widget/timeline/connectors.dart';
-import 'package:demandium/feature/booking/widget/timeline/indicators.dart';
-import 'package:demandium/feature/booking/widget/timeline/timeline_node.dart';
-import 'package:demandium/feature/booking/widget/timeline/timeline_theme.dart';
-import 'package:demandium/feature/booking/widget/timeline/timeline_tile.dart';
+import 'package:myspaceze/feature/booking/widget/timeline/connectors.dart';
+import 'package:myspaceze/feature/booking/widget/timeline/indicators.dart';
+import 'package:myspaceze/feature/booking/widget/timeline/timeline_node.dart';
+import 'package:myspaceze/feature/booking/widget/timeline/timeline_theme.dart';
+import 'package:myspaceze/feature/booking/widget/timeline/timeline_tile.dart';
 import 'package:flutter/material.dart';
 
+enum ContentsAlign { basic, reverse, alternating }
 
-enum ContentsAlign {
-  basic,
-  reverse,
-  alternating,
-}
 enum ConnectionDirection { before, after }
+
 enum ConnectorType { start, end }
-enum IndicatorStyle {
-  dot,
-  outlined,
-  container,
-  transparent,
-}
 
-enum ConnectorStyle {
-  solidLine,
-  dashedLine,
-  transparent,
-}
+enum IndicatorStyle { dot, outlined, container, transparent }
 
-typedef ConnectedConnectorBuilder = Widget? Function(
-    BuildContext context, int index, ConnectorType type);
+enum ConnectorStyle { solidLine, dashedLine, transparent }
+
+typedef ConnectedConnectorBuilder =
+    Widget? Function(BuildContext context, int index, ConnectorType type);
 
 typedef IndexedValueBuilder<T> = T Function(BuildContext context, int index);
 
 class TimelineTileBuilder {
-
   factory TimelineTileBuilder.connected({
     required int itemCount,
     ContentsAlign contentsAlign = ContentsAlign.basic,
@@ -96,20 +84,23 @@ class TimelineTileBuilder {
       contentsBuilder: contentsBuilder,
       oppositeContentsBuilder: oppositeContentsBuilder,
       indicatorBuilder: (context, index) => _createStyledIndicatorBuilder(
-          indicatorStyleBuilder?.call(context, index))(context),
+        indicatorStyleBuilder?.call(context, index),
+      )(context),
       startConnectorBuilder: _createConnectedStartConnectorBuilder(
         connectionDirection: connectionDirection,
         firstConnectorBuilder: (context) =>
             _createStyledConnectorBuilder(firstConnectorStyle)(context),
         connectorBuilder: (context, index, c) => _createStyledConnectorBuilder(
-            connectorStyleBuilder?.call(context, index))(context),
+          connectorStyleBuilder?.call(context, index),
+        )(context),
       ),
       endConnectorBuilder: _createConnectedEndConnectorBuilder(
         connectionDirection: connectionDirection,
         lastConnectorBuilder: (context) =>
             _createStyledConnectorBuilder(lastConnectorStyle)(context),
         connectorBuilder: (context, index, c) => _createStyledConnectorBuilder(
-            connectorStyleBuilder?.call(context, index))(context),
+          connectorStyleBuilder?.call(context, index),
+        )(context),
         itemCount: itemCount,
       ),
       itemExtent: itemExtent,
@@ -184,41 +175,33 @@ class TimelineTileBuilder {
       oppositeContentsBuilder: contentsBuilder,
     );
 
-    return TimelineTileBuilder._(
-      (context, index) {
-        final tile = TimelineTile(
-          mainAxisExtent: itemExtent ?? itemExtentBuilder?.call(context, index),
-          node: TimelineNode(
-            indicator: indicatorBuilder?.call(context, index) ??
-                Indicator.transparent(),
-            startConnector: startConnectorBuilder?.call(context, index),
-            endConnector: endConnectorBuilder?.call(context, index),
-            overlap: nodeItemOverlapBuilder?.call(context, index),
-            position: nodePositionBuilder?.call(context, index),
-            indicatorPosition: indicatorPositionBuilder?.call(context, index),
-          ),
-          contents: effectiveContentsBuilder(context, index),
-          oppositeContents: effectiveOppositeContentsBuilder(context, index),
-        );
+    return TimelineTileBuilder._((context, index) {
+      final tile = TimelineTile(
+        mainAxisExtent: itemExtent ?? itemExtentBuilder?.call(context, index),
+        node: TimelineNode(
+          indicator:
+              indicatorBuilder?.call(context, index) ?? Indicator.transparent(),
+          startConnector: startConnectorBuilder?.call(context, index),
+          endConnector: endConnectorBuilder?.call(context, index),
+          overlap: nodeItemOverlapBuilder?.call(context, index),
+          position: nodePositionBuilder?.call(context, index),
+          indicatorPosition: indicatorPositionBuilder?.call(context, index),
+        ),
+        contents: effectiveContentsBuilder(context, index),
+        oppositeContents: effectiveOppositeContentsBuilder(context, index),
+      );
 
-        final theme = themeBuilder?.call(context, index);
-        if (theme != null) {
-          return TimelineTheme(
-            data: theme,
-            child: tile,
-          );
-        } else {
-          return tile;
-        }
-      },
-      itemCount: itemCount,
-    );
+      final theme = themeBuilder?.call(context, index);
+      if (theme != null) {
+        return TimelineTheme(data: theme, child: tile);
+      } else {
+        return tile;
+      }
+    }, itemCount: itemCount);
   }
 
-  const TimelineTileBuilder._(
-    this._builder, {
-    required this.itemCount,
-  }) : assert(itemCount >= 0);
+  const TimelineTileBuilder._(this._builder, {required this.itemCount})
+    : assert(itemCount >= 0);
 
   final IndexedWidgetBuilder _builder;
   final int itemCount;
@@ -231,45 +214,42 @@ class TimelineTileBuilder {
     ConnectionDirection? connectionDirection,
     WidgetBuilder? firstConnectorBuilder,
     ConnectedConnectorBuilder? connectorBuilder,
-  }) =>
-      (context, index) {
-        if (index == 0) {
-          if (firstConnectorBuilder != null) {
-            return firstConnectorBuilder.call(context);
-          } else {
-            return null;
-          }
-        }
+  }) => (context, index) {
+    if (index == 0) {
+      if (firstConnectorBuilder != null) {
+        return firstConnectorBuilder.call(context);
+      } else {
+        return null;
+      }
+    }
 
-        if (connectionDirection == ConnectionDirection.before) {
-          return connectorBuilder?.call(context, index, ConnectorType.start);
-        } else {
-          return connectorBuilder?.call(
-              context, index - 1, ConnectorType.start);
-        }
-      };
+    if (connectionDirection == ConnectionDirection.before) {
+      return connectorBuilder?.call(context, index, ConnectorType.start);
+    } else {
+      return connectorBuilder?.call(context, index - 1, ConnectorType.start);
+    }
+  };
 
   static NullableIndexedWidgetBuilder _createConnectedEndConnectorBuilder({
     ConnectionDirection? connectionDirection,
     WidgetBuilder? lastConnectorBuilder,
     ConnectedConnectorBuilder? connectorBuilder,
     required int itemCount,
-  }) =>
-      (context, index) {
-        if (index == itemCount - 1) {
-          if (lastConnectorBuilder != null) {
-            return lastConnectorBuilder.call(context);
-          } else {
-            return null;
-          }
-        }
+  }) => (context, index) {
+    if (index == itemCount - 1) {
+      if (lastConnectorBuilder != null) {
+        return lastConnectorBuilder.call(context);
+      } else {
+        return null;
+      }
+    }
 
-        if (connectionDirection == ConnectionDirection.before) {
-          return connectorBuilder?.call(context, index + 1, ConnectorType.end);
-        } else {
-          return connectorBuilder?.call(context, index, ConnectorType.end);
-        }
-      };
+    if (connectionDirection == ConnectionDirection.before) {
+      return connectorBuilder?.call(context, index + 1, ConnectorType.end);
+    } else {
+      return connectorBuilder?.call(context, index, ConnectorType.end);
+    }
+  };
 
   static NullableIndexedWidgetBuilder _createAlignedContentsBuilder({
     required ContentsAlign align,
@@ -287,7 +267,7 @@ class TimelineTileBuilder {
         case ContentsAlign.reverse:
           return oppositeContentsBuilder?.call(context, index);
         case ContentsAlign.basic:
-        return contentsBuilder?.call(context, index);
+          return contentsBuilder?.call(context, index);
       }
     };
   }
@@ -325,7 +305,6 @@ class TimelineTileBuilder {
 
 int _kDefaultSemanticIndexCallback(Widget _, int localIndex) => localIndex;
 
-
 class TimelineTileBuilderDelegate extends SliverChildBuilderDelegate {
   TimelineTileBuilderDelegate(
     super.builder, {
@@ -334,8 +313,7 @@ class TimelineTileBuilderDelegate extends SliverChildBuilderDelegate {
     super.addAutomaticKeepAlives,
     super.addRepaintBoundaries,
     super.addSemanticIndexes,
-    super.semanticIndexCallback =
-        _kDefaultSemanticIndexCallback,
+    super.semanticIndexCallback = _kDefaultSemanticIndexCallback,
     super.semanticIndexOffset,
   });
 }

@@ -1,15 +1,12 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 import 'package:get/get.dart';
 
-
-
-class CouponController extends GetxController implements GetxService{
+class CouponController extends GetxController implements GetxService {
   final CouponRepo couponRepo;
   CouponController({required this.couponRepo});
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
-
 
   List<CouponModel>? _activeCouponList;
   List<CouponModel>? get activeCouponList => _activeCouponList;
@@ -20,13 +17,12 @@ class CouponController extends GetxController implements GetxService{
   int _selectedCouponIndex = -1;
   int get selectedCouponIndex => _selectedCouponIndex;
 
-
   TabController? voucherTabController;
   CouponTabState __couponTabCurrentState = CouponTabState.currentCoupon;
   CouponTabState get couponTabCurrentState => __couponTabCurrentState;
 
   Future<void> getCouponList({bool reload = true}) async {
-    if(reload){
+    if (reload) {
       _activeCouponList = null;
       _expiredCouponList = null;
     }
@@ -36,7 +32,7 @@ class CouponController extends GetxController implements GetxService{
       _activeCouponList = [];
       _expiredCouponList = [];
       response.body["content"]['active_coupons']['data'].forEach((category) {
-          _activeCouponList!.add(CouponModel.fromJson(category));
+        _activeCouponList!.add(CouponModel.fromJson(category));
       });
       response.body["content"]['expired_coupons']['data'].forEach((category) {
         _expiredCouponList!.add(CouponModel.fromJson(category));
@@ -48,17 +44,19 @@ class CouponController extends GetxController implements GetxService{
     update();
   }
 
-  Future<ResponseModel> applyCoupon(String  couponCode) async {
+  Future<ResponseModel> applyCoupon(String couponCode) async {
     _isLoading = true;
     update();
 
     Response response = await couponRepo.applyCoupon(couponCode);
-    if(response.statusCode == 200 && response.body['response_code'] == 'coupon_applied_200'){
-
-      for( int i = 0 ; i < _activeCouponList!.length - 1; i ++){
-        if(_activeCouponList?[i].couponCode == couponCode || (_activeCouponList?[i].couponCode?.toLowerCase() == couponCode.toLowerCase())){
+    if (response.statusCode == 200 &&
+        response.body['response_code'] == 'coupon_applied_200') {
+      for (int i = 0; i < _activeCouponList!.length - 1; i++) {
+        if (_activeCouponList?[i].couponCode == couponCode ||
+            (_activeCouponList?[i].couponCode?.toLowerCase() ==
+                couponCode.toLowerCase())) {
           _activeCouponList![i].isUsed = 1;
-        }else{
+        } else {
           _activeCouponList![i].isUsed = 0;
         }
       }
@@ -68,61 +66,59 @@ class CouponController extends GetxController implements GetxService{
       _isLoading = false;
       update();
       return ResponseModel(true, response.body['message']);
-    }else{
+    } else {
       _isLoading = false;
       update();
 
-      return ResponseModel(false,  response.body['message']);
+      return ResponseModel(false, response.body['message']);
     }
   }
 
-
-
-  Future<void> removeCoupon({ int? index, bool fromCheckout = false}) async {
+  Future<void> removeCoupon({int? index, bool fromCheckout = false}) async {
     _isLoading = true;
     update();
     Response response = await couponRepo.removeCoupon();
-    if(response.statusCode == 200 && response.body['response_code'] == 'default_update_200'){
+    if (response.statusCode == 200 &&
+        response.body['response_code'] == 'default_update_200') {
       await Get.find<CartController>().getCartListFromServer();
-      if(!fromCheckout){
+      if (!fromCheckout) {
         Get.back();
       }
-      customCouponSnackBar("removed".tr,  subtitle :"coupon_removed_successfully" );
-      if(index!=null){
+      customCouponSnackBar(
+        "removed".tr,
+        subtitle: "coupon_removed_successfully",
+      );
+      if (index != null) {
         _activeCouponList?[index].isUsed = 0;
       }
-
-    }else{
-
-      if(!fromCheckout){
+    } else {
+      if (!fromCheckout) {
         Get.back();
-        customSnackBar(response.body['message'], type : ToasterMessageType.success);
+        customSnackBar(
+          response.body['message'],
+          type: ToasterMessageType.success,
+        );
       }
     }
     _isLoading = false;
     update();
   }
 
-
-
-  void updateTabBar(CouponTabState couponTabState, {bool isUpdate = true}){
+  void updateTabBar(CouponTabState couponTabState, {bool isUpdate = true}) {
     __couponTabCurrentState = couponTabState;
-    if(isUpdate){
+    if (isUpdate) {
       update();
     }
   }
 
-  void updateSelectedCouponIndex({int? index, bool shouldUpdate = true}){
-    if( index !=null ){
+  void updateSelectedCouponIndex({int? index, bool shouldUpdate = true}) {
+    if (index != null) {
       _selectedCouponIndex = index;
     }
-    if(shouldUpdate){
+    if (shouldUpdate) {
       update();
     }
   }
 }
 
-enum CouponTabState {
-  currentCoupon,
-  usedCoupon
-}
+enum CouponTabState { currentCoupon, usedCoupon }

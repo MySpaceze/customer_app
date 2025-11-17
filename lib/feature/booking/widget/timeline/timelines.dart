@@ -1,4 +1,4 @@
-import 'package:demandium/feature/booking/widget/timeline/timeline_tile_builder.dart';
+import 'package:myspaceze/feature/booking/widget/timeline/timeline_tile_builder.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -26,7 +26,8 @@ class Timeline extends BoxScrollView {
   }) {
     assert(builder.itemCount >= 0);
     assert(
-    semanticChildCount == null || semanticChildCount <= builder.itemCount);
+      semanticChildCount == null || semanticChildCount <= builder.itemCount,
+    );
     return Timeline.custom(
       key: key,
       childrenDelegate: SliverChildBuilderDelegate(
@@ -71,18 +72,20 @@ class Timeline extends BoxScrollView {
     super.restorationId,
     super.clipBehavior,
     this.theme,
-  })  : childrenDelegate = SliverChildListDelegate(
-    children,
-    addAutomaticKeepAlives: addAutomaticKeepAlives,
-    addRepaintBoundaries: addRepaintBoundaries,
-    addSemanticIndexes: addSemanticIndexes,
-  ),
-        assert(scrollDirection == null || theme == null,
-        'Cannot provide both a scrollDirection and a theme.'),
-        super(
-        scrollDirection: scrollDirection ?? theme?.direction ?? Axis.vertical,
-        semanticChildCount: semanticChildCount ?? children.length,
-      );
+  }) : childrenDelegate = SliverChildListDelegate(
+         children,
+         addAutomaticKeepAlives: addAutomaticKeepAlives,
+         addRepaintBoundaries: addRepaintBoundaries,
+         addSemanticIndexes: addSemanticIndexes,
+       ),
+       assert(
+         scrollDirection == null || theme == null,
+         'Cannot provide both a scrollDirection and a theme.',
+       ),
+       super(
+         scrollDirection: scrollDirection ?? theme?.direction ?? Axis.vertical,
+         semanticChildCount: semanticChildCount ?? children.length,
+       );
 
   Timeline.builder({
     super.key,
@@ -106,21 +109,23 @@ class Timeline extends BoxScrollView {
     super.restorationId,
     super.clipBehavior,
     this.theme,
-  })  : assert(itemCount >= 0),
-        assert(semanticChildCount == null || semanticChildCount <= itemCount),
-        assert(scrollDirection == null || theme == null,
-        'Cannot provide both a scrollDirection and a theme.'),
-        childrenDelegate = SliverChildBuilderDelegate(
-          itemBuilder,
-          childCount: itemCount,
-          addAutomaticKeepAlives: addAutomaticKeepAlives,
-          addRepaintBoundaries: addRepaintBoundaries,
-          addSemanticIndexes: addSemanticIndexes,
-        ),
-        super(
-        scrollDirection: scrollDirection ?? theme?.direction ?? Axis.vertical,
-        semanticChildCount: semanticChildCount ?? itemCount,
-      );
+  }) : assert(itemCount >= 0),
+       assert(semanticChildCount == null || semanticChildCount <= itemCount),
+       assert(
+         scrollDirection == null || theme == null,
+         'Cannot provide both a scrollDirection and a theme.',
+       ),
+       childrenDelegate = SliverChildBuilderDelegate(
+         itemBuilder,
+         childCount: itemCount,
+         addAutomaticKeepAlives: addAutomaticKeepAlives,
+         addRepaintBoundaries: addRepaintBoundaries,
+         addSemanticIndexes: addSemanticIndexes,
+       ),
+       super(
+         scrollDirection: scrollDirection ?? theme?.direction ?? Axis.vertical,
+         semanticChildCount: semanticChildCount ?? itemCount,
+       );
 
   Timeline.custom({
     super.key,
@@ -140,11 +145,13 @@ class Timeline extends BoxScrollView {
     super.restorationId,
     super.clipBehavior,
     this.theme,
-  })  : assert(scrollDirection == null || theme == null,
-  'Cannot provide both a scrollDirection and a theme.'),
-        super(
-        scrollDirection: scrollDirection ?? theme?.direction ?? Axis.vertical,
-      );
+  }) : assert(
+         scrollDirection == null || theme == null,
+         'Cannot provide both a scrollDirection and a theme.',
+       ),
+       super(
+         scrollDirection: scrollDirection ?? theme?.direction ?? Axis.vertical,
+       );
 
   final double? itemExtent;
   final SliverChildDelegate childrenDelegate;
@@ -170,10 +177,7 @@ class Timeline extends BoxScrollView {
     }
 
     if (theme != null) {
-      return TimelineTheme(
-        data: theme,
-        child: result,
-      );
+      return TimelineTheme(data: theme, child: result);
     } else {
       return result;
     }
@@ -200,9 +204,7 @@ class FixedTimeline extends StatelessWidget {
       clipBehavior: clipBehavior,
       children: [
         for (int i = 0; i < builder.itemCount; i++)
-          Builder(
-            builder: (context) => builder.build(context, i),
-          ),
+          Builder(builder: (context) => builder.build(context, i)),
       ],
     );
   }
@@ -216,8 +218,10 @@ class FixedTimeline extends StatelessWidget {
     this.verticalDirection = VerticalDirection.down,
     this.clipBehavior = Clip.none,
     this.children = const [],
-  })  : assert(direction == null || theme == null,
-  'Cannot provide both a direction and a theme.');
+  }) : assert(
+         direction == null || theme == null,
+         'Cannot provide both a direction and a theme.',
+       );
 
   final TimelineThemeData? theme;
   final Axis? direction;
@@ -250,10 +254,7 @@ class FixedTimeline extends StatelessWidget {
     }
 
     if (theme != null) {
-      return TimelineTheme(
-        data: theme,
-        child: result,
-      );
+      return TimelineTheme(data: theme, child: result);
     } else {
       return result;
     }

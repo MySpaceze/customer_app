@@ -1,6 +1,6 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
-class PopupMenuModel{
+class PopupMenuModel {
   final String title;
   final IconData icon;
   PopupMenuModel({required this.title, required this.icon});

@@ -1,4 +1,4 @@
-import 'package:demandium/feature/booking/widget/timeline/line_painter.dart';
+import 'package:myspaceze/feature/booking/widget/timeline/line_painter.dart';
 import 'package:flutter/material.dart';
 import 'connector_theme.dart';
 
@@ -11,10 +11,10 @@ abstract class Connector extends StatelessWidget with ThemedConnectorComponent {
     this.indent,
     this.endIndent,
     this.color,
-  })  : assert(thickness == null || thickness >= 0.0),
-        assert(space == null || space >= 0.0),
-        assert(indent == null || indent >= 0.0),
-        assert(endIndent == null || endIndent >= 0.0);
+  }) : assert(thickness == null || thickness >= 0.0),
+       assert(space == null || space >= 0.0),
+       assert(indent == null || indent >= 0.0),
+       assert(endIndent == null || endIndent >= 0.0);
 
   factory Connector.solidLine({
     Key? key,
@@ -119,10 +119,7 @@ class SolidLineConnector extends Connector {
           indent: indent,
           endIndent: endIndent,
           space: space,
-          child: Container(
-            width: thickness,
-            color: color,
-          ),
+          child: Container(width: thickness, color: color),
         );
       case Axis.horizontal:
         return _ConnectorIndent(
@@ -130,10 +127,7 @@ class SolidLineConnector extends Connector {
           indent: indent,
           endIndent: endIndent,
           space: space,
-          child: Container(
-            height: thickness,
-            color: color,
-          ),
+          child: Container(height: thickness, color: color),
         );
     }
   }
@@ -259,9 +253,9 @@ class _ConnectorIndent extends StatelessWidget {
     this.indent,
     this.endIndent,
     required this.child,
-  })   : assert(space == null || space >= 0),
-        assert(indent == null || indent >= 0),
-        assert(endIndent == null || endIndent >= 0);
+  }) : assert(space == null || space >= 0),
+       assert(indent == null || indent >= 0),
+       assert(endIndent == null || endIndent >= 0);
 
   final Axis direction;
   final double? space;
@@ -278,13 +272,13 @@ class _ConnectorIndent extends StatelessWidget {
         child: Padding(
           padding: direction == Axis.vertical
               ? EdgeInsetsDirectional.only(
-            top: indent ?? 0,
-            bottom: endIndent ?? 0,
-          )
+                  top: indent ?? 0,
+                  bottom: endIndent ?? 0,
+                )
               : EdgeInsetsDirectional.only(
-            start: indent ?? 0,
-            end: endIndent ?? 0,
-          ),
+                  start: indent ?? 0,
+                  end: endIndent ?? 0,
+                ),
           child: child,
         ),
       ),

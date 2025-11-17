@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 import 'package:lottie/lottie.dart';
-
-
 
 class PickMapScreen extends StatefulWidget {
   final bool? fromSignUp;
@@ -13,11 +11,16 @@ class PickMapScreen extends StatefulWidget {
   final GoogleMapController? googleMapController;
   final ZoneModel? zone;
   final AddressModel? previousAddress;
-  const PickMapScreen({super.key,
-    required this.fromSignUp, @required this.fromAddAddress, @required this.canRoute,
-    required this.route, this.googleMapController,
-    required this.formCheckout, required this.zone,
-    this.previousAddress
+  const PickMapScreen({
+    super.key,
+    required this.fromSignUp,
+    @required this.fromAddAddress,
+    @required this.canRoute,
+    required this.route,
+    this.googleMapController,
+    required this.formCheckout,
+    required this.zone,
+    this.previousAddress,
   });
 
   @override
@@ -39,14 +42,18 @@ class _PickMapScreenState extends State<PickMapScreen> {
   @override
   void initState() {
     super.initState();
-    if(widget.fromAddAddress!) {
+    if (widget.fromAddAddress!) {
       Get.find<LocationController>().setPickData();
-
     }
 
-    if(widget.zone !=null){
-      _centerLatLng = Get.find<ServiceAreaController>().computeCentroid(coordinates: widget.zone!.formattedCoordinates!);
-      _initialPosition = LatLng(_centerLatLng!.latitude , _centerLatLng!.longitude);
+    if (widget.zone != null) {
+      _centerLatLng = Get.find<ServiceAreaController>().computeCentroid(
+        coordinates: widget.zone!.formattedCoordinates!,
+      );
+      _initialPosition = LatLng(
+        _centerLatLng!.latitude,
+        _centerLatLng!.longitude,
+      );
 
       widget.zone?.formattedCoordinates?.forEach((element) {
         zoneLatLongList.add(LatLng(element.latitude!, element.longitude!));
@@ -65,30 +72,44 @@ class _PickMapScreenState extends State<PickMapScreen> {
       );
 
       _polygone = HashSet<Polygon>.of(polygonList);
-
-    }else{
+    } else {
       _initialPosition = LatLng(
-        Get.find<SplashController>().configModel.content?.defaultLocation?.latitude ?? 23.00000,
-        Get.find<SplashController>().configModel.content?.defaultLocation?.longitude ?? 90.00000,
+        Get.find<SplashController>()
+                .configModel
+                .content
+                ?.defaultLocation
+                ?.latitude ??
+            23.00000,
+        Get.find<SplashController>()
+                .configModel
+                .content
+                ?.defaultLocation
+                ?.longitude ??
+            90.00000,
       );
     }
 
-    if(widget.route == "search_service"){
+    if (widget.route == "search_service") {
       pageTitle = "search_services_near_you".tr;
-      pageSubTitle = "${'you_must_select_location_first_to_view'.tr} ${'services'.tr.toLowerCase()}";
-    } else if(widget.route == RouteHelper.allServiceScreen){
+      pageSubTitle =
+          "${'you_must_select_location_first_to_view'.tr} ${'services'.tr.toLowerCase()}";
+    } else if (widget.route == RouteHelper.allServiceScreen) {
       pageTitle = "services_near_you".tr;
-      pageSubTitle = "${'you_must_select_location_first_to_view'.tr} ${'services'.tr.toLowerCase()}";
-    }
-    else if(widget.route == RouteHelper.home){
+      pageSubTitle =
+          "${'you_must_select_location_first_to_view'.tr} ${'services'.tr.toLowerCase()}";
+    } else if (widget.route == RouteHelper.home) {
       pageTitle = "home".tr;
-      pageSubTitle = "${'you_must_select_location_first_to_view'.tr} ${'home_content'.tr.toLowerCase()}";
-    }else if(widget.route == RouteHelper.categories || widget.route ==  RouteHelper.cart || widget.route ==  RouteHelper.offers || widget.route ==  RouteHelper.notification || widget.route == RouteHelper.voucherScreen){
+      pageSubTitle =
+          "${'you_must_select_location_first_to_view'.tr} ${'home_content'.tr.toLowerCase()}";
+    } else if (widget.route == RouteHelper.categories ||
+        widget.route == RouteHelper.cart ||
+        widget.route == RouteHelper.offers ||
+        widget.route == RouteHelper.notification ||
+        widget.route == RouteHelper.voucherScreen) {
       pageTitle = widget.route?.replaceAll("/", "").tr;
-      pageSubTitle = "${'you_must_select_location_first_to_view'.tr} ${widget.route?.replaceAll("/", "").tr.toLowerCase()}";
+      pageSubTitle =
+          "${'you_must_select_location_first_to_view'.tr} ${widget.route?.replaceAll("/", "").tr.toLowerCase()}";
     }
-
-
   }
 
   bool _canExit = GetPlatform.isWeb ? true : false;
@@ -98,11 +119,14 @@ class _PickMapScreenState extends State<PickMapScreen> {
     return CustomPopScopeWidget(
       onPopInvoked: () {
         if (_canExit) {
-          if(!GetPlatform.isWeb) {
+          if (!GetPlatform.isWeb) {
             exit(0);
           }
         } else {
-          customSnackBar('back_press_again_to_exit'.tr, type : ToasterMessageType.info);
+          customSnackBar(
+            'back_press_again_to_exit'.tr,
+            type: ToasterMessageType.info,
+          );
           _canExit = true;
           Timer(const Duration(seconds: 2), () {
             _canExit = false;
@@ -110,24 +134,59 @@ class _PickMapScreenState extends State<PickMapScreen> {
         }
       },
       child: Scaffold(
-        endDrawer: ResponsiveHelper.isDesktop(context) ? const MenuDrawer():null,
+        endDrawer: ResponsiveHelper.isDesktop(context)
+            ? const MenuDrawer()
+            : null,
         appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
         body: SafeArea(
-          child: ResponsiveHelper.isDesktop(context) ? CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: Center(
+          child: ResponsiveHelper.isDesktop(context)
+              ? CustomScrollView(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Center(
+                        child: WebShadowWrap(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _PageHeaderWidget(
+                                title: pageTitle,
+                                subtitle: pageSubTitle,
+                              ),
+                              SizedBox(
+                                height: Dimensions.webMaxWidth * 0.5,
+                                child: _MapViewWidget(
+                                  fromAddAddress: widget.fromAddAddress!,
+                                  initialPosition: _initialPosition,
+                                  polygons: _polygone,
+                                  onMapCreated: _onMapCreated,
+                                  onCameraMove: _onCameraMove,
+                                  onCameraMoveStarted: _onCameraMoveStarted,
+                                  onCameraIdle: _onCameraIdle,
+                                  onSearchTap: _onSearchTap,
+                                  onLocationTap: _onLocationTap,
+                                  onPickLocationTap: _onPickLocationTap,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (ResponsiveHelper.isDesktop(context))
+                      SliverToBoxAdapter(child: FooterView()),
+                  ],
+                )
+              : Center(
                   child: WebShadowWrap(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
                       children: [
                         _PageHeaderWidget(
                           title: pageTitle,
                           subtitle: pageSubTitle,
                         ),
-                        SizedBox(
-                          height: Dimensions.webMaxWidth * 0.5,
+                        Expanded(
                           child: _MapViewWidget(
                             fromAddAddress: widget.fromAddAddress!,
                             initialPosition: _initialPosition,
@@ -145,36 +204,6 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     ),
                   ),
                 ),
-              ),
-              if(ResponsiveHelper.isDesktop(context)) SliverToBoxAdapter(child: FooterView()),
-            ],
-          ) : Center(
-            child: WebShadowWrap(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _PageHeaderWidget(
-                    title: pageTitle,
-                    subtitle: pageSubTitle,
-                  ),
-                  Expanded(
-                    child: _MapViewWidget(
-                      fromAddAddress: widget.fromAddAddress!,
-                      initialPosition: _initialPosition,
-                      polygons: _polygone,
-                      onMapCreated: _onMapCreated,
-                      onCameraMove: _onCameraMove,
-                      onCameraMoveStarted: _onCameraMoveStarted,
-                      onCameraIdle: _onCameraIdle,
-                      onSearchTap: _onSearchTap,
-                      onLocationTap: _onLocationTap,
-                      onPickLocationTap: _onPickLocationTap,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
         ),
       ),
     );
@@ -186,10 +215,12 @@ class _PickMapScreenState extends State<PickMapScreen> {
     if (!widget.fromAddAddress!) {
       if (widget.zone != null) {
         Future.delayed(const Duration(milliseconds: 500), () {
-          mapController.animateCamera(CameraUpdate.newLatLngBounds(
-            MapHelper.boundsFromLatLngList(zoneLatLongList),
-            100.5,
-          ));
+          mapController.animateCamera(
+            CameraUpdate.newLatLngBounds(
+              MapHelper.boundsFromLatLngList(zoneLatLongList),
+              100.5,
+            ),
+          );
         });
       } else {
         Get.find<LocationController>().getCurrentLocation(
@@ -223,7 +254,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
       }
     }
   }
-  
+
   void _onSearchTap() {
     if (_mapController != null) {
       Get.dialog(LocationSearchDialog(mapController: _mapController!));
@@ -306,152 +337,185 @@ class _PickMapScreenState extends State<PickMapScreen> {
 
   void _checkPermission(Function onTap) async {
     LocationPermission permission = await Geolocator.checkPermission();
-    if(permission == LocationPermission.denied) {
+    if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
     }
-    if(permission == LocationPermission.denied) {
+    if (permission == LocationPermission.denied) {
       customSnackBar('you_have_to_allow'.tr, type: ToasterMessageType.info);
-    }else if(permission == LocationPermission.deniedForever) {
+    } else if (permission == LocationPermission.deniedForever) {
       Get.dialog(const PermissionDialog());
-    }else {
+    } else {
       onTap();
     }
   }
 }
 
-
 class AnimatedMapIconExtended extends StatefulWidget {
   const AnimatedMapIconExtended({super.key});
 
   @override
-  State<AnimatedMapIconExtended> createState() => _AnimatedMapIconExtendedState();
+  State<AnimatedMapIconExtended> createState() =>
+      _AnimatedMapIconExtendedState();
 }
 
-class _AnimatedMapIconExtendedState extends State<AnimatedMapIconExtended>  {
-
+class _AnimatedMapIconExtendedState extends State<AnimatedMapIconExtended> {
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<LocationController>(builder: (locationController){
-      return Center(
-        child: Stack( alignment: AlignmentDirectional.center, children: [
-          Lottie.asset(Images.mapIconExtended , repeat: false, height: Dimensions.pickMapIconSize,
-            delegates: LottieDelegates(
-              values: [
-                ValueDelegate.color(
-                  const ['Red circle Outlines', '**'],
-                  value: Theme.of(context).colorScheme.primary,
+    return GetBuilder<LocationController>(
+      builder: (locationController) {
+        return Center(
+          child: Stack(
+            alignment: AlignmentDirectional.center,
+            children: [
+              Lottie.asset(
+                Images.mapIconExtended,
+                repeat: false,
+                height: Dimensions.pickMapIconSize,
+                delegates: LottieDelegates(
+                  values: [
+                    ValueDelegate.color(const [
+                      'Red circle Outlines',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                    ValueDelegate.color(const [
+                      'Shape Layer 1',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                    ValueDelegate.color(const [
+                      'Layer 4',
+                      'Group 1',
+                      'Stroke 1',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                    // Change color of Stroke 1 in Group 2
+                    ValueDelegate.color(const [
+                      'Layer 4',
+                      'Group 2',
+                      'Stroke 1',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                    // Change color of Stroke 1 in Group 3
+                    ValueDelegate.color(const [
+                      'Layer 4',
+                      'Group 3',
+                      'Stroke 1',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                    ValueDelegate.color(const [
+                      'shadow Outlines',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                  ],
                 ),
-                ValueDelegate.color(
-                  const ['Shape Layer 1', '**'],
-                  value: Theme.of(context).colorScheme.primary,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: Dimensions.pickMapIconSize * 0.4,
                 ),
-                ValueDelegate.color(
-                  const ['Layer 4', 'Group 1', 'Stroke 1', '**'],
-                  value: Theme.of(context).colorScheme.primary,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: List.generate(9, (index) {
+                    return Icon(
+                      Icons.circle,
+                      size: index == 8
+                          ? Dimensions.pickMapIconSize * 0.06
+                          : Dimensions.pickMapIconSize * 0.03,
+                      color: Theme.of(context).colorScheme.primary,
+                    );
+                  }),
                 ),
-                // Change color of Stroke 1 in Group 2
-                ValueDelegate.color(
-                  const ['Layer 4', 'Group 2', 'Stroke 1', '**'],
-                  value: Theme.of(context).colorScheme.primary,
-                ),
-                // Change color of Stroke 1 in Group 3
-                ValueDelegate.color(
-                  const ['Layer 4', 'Group 3', 'Stroke 1', '**'],
-                  value: Theme.of(context).colorScheme.primary,
-                ),
-                ValueDelegate.color(
-                  const ['shadow Outlines', '**'],
-                  value: Theme.of(context).colorScheme.primary,
-                )
-              ],
-            ),
-
+              ),
+            ],
           ),
-          Padding(
-            padding:  const EdgeInsets.only(top: Dimensions.pickMapIconSize * 0.4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, mainAxisSize: MainAxisSize.min,
-              children: List.generate(9, (index){
-                return  Icon(Icons.circle, size: index == 8 ? Dimensions.pickMapIconSize * 0.06 : Dimensions.pickMapIconSize * 0.03,
-                  color: Theme.of(context).colorScheme.primary,
-                );
-              }),
-            ),
-          ),
-        ],),
-      );
-    });
+        );
+      },
+    );
   }
 }
-
 
 class AnimatedMapIconMinimised extends StatefulWidget {
   const AnimatedMapIconMinimised({super.key});
 
   @override
-  State<AnimatedMapIconMinimised> createState() => _AnimatedMapIconMinimisedState();
+  State<AnimatedMapIconMinimised> createState() =>
+      _AnimatedMapIconMinimisedState();
 }
 
-class _AnimatedMapIconMinimisedState extends State<AnimatedMapIconMinimised> with TickerProviderStateMixin {
-
-
+class _AnimatedMapIconMinimisedState extends State<AnimatedMapIconMinimised>
+    with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<LocationController>(builder: (locationController){
-      return Center(
-        child: Stack( alignment: AlignmentDirectional.center, children: [
-          Lottie.asset(Images.mapIconMinimised , repeat: false, height: Dimensions.pickMapIconSize,
-            delegates: LottieDelegates(
-              values: [
-                ValueDelegate.color(
-                  const ['Red circle Outlines', '**'],
-                  value: Theme.of(context).colorScheme.primary,
+    return GetBuilder<LocationController>(
+      builder: (locationController) {
+        return Center(
+          child: Stack(
+            alignment: AlignmentDirectional.center,
+            children: [
+              Lottie.asset(
+                Images.mapIconMinimised,
+                repeat: false,
+                height: Dimensions.pickMapIconSize,
+                delegates: LottieDelegates(
+                  values: [
+                    ValueDelegate.color(const [
+                      'Red circle Outlines',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                    ValueDelegate.color(const [
+                      'Shape Layer 1',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                    ValueDelegate.color(const [
+                      'shadow Outlines',
+                      '**',
+                    ], value: Theme.of(context).colorScheme.primary),
+                  ],
                 ),
-                ValueDelegate.color(
-                  const ['Shape Layer 1', '**'],
-                  value: Theme.of(context).colorScheme.primary,
-                ),
-                ValueDelegate.color(
-                  const ['shadow Outlines', '**'],
-                  value: Theme.of(context).colorScheme.primary,
-                )
-              ],
-            ),
-          ),
+              ),
 
-          TweenAnimationBuilder(
-            tween: Tween<double>(begin: 0.8, end: 0.1),
-            duration: const Duration(milliseconds: 400),
-            builder: (BuildContext context, double value, Widget? child) {
-              return Padding(
-                padding:  const EdgeInsets.only(top: Dimensions.pickMapIconSize * 0.4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, mainAxisSize: MainAxisSize.min,
-                  children: List.generate(9, (index){
-                    return  Icon(Icons.circle, size: index == 8 ? Dimensions.pickMapIconSize * 0.06 : Dimensions.pickMapIconSize * 0.03,
-                      color: Theme.of(context).colorScheme.primary.withValues(alpha: value),
-                    );
-                  }),
-                ),
-              );
-            },
-          )
-        ],),
-      );
-    });
+              TweenAnimationBuilder(
+                tween: Tween<double>(begin: 0.8, end: 0.1),
+                duration: const Duration(milliseconds: 400),
+                builder: (BuildContext context, double value, Widget? child) {
+                  return Padding(
+                    padding: const EdgeInsets.only(
+                      top: Dimensions.pickMapIconSize * 0.4,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      mainAxisSize: MainAxisSize.min,
+                      children: List.generate(9, (index) {
+                        return Icon(
+                          Icons.circle,
+                          size: index == 8
+                              ? Dimensions.pickMapIconSize * 0.06
+                              : Dimensions.pickMapIconSize * 0.03,
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.primary.withValues(alpha: value),
+                        );
+                      }),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
-
 
 /// Reusable widget for page header with title and subtitle
 class _PageHeaderWidget extends StatelessWidget {
   final String? title;
   final String? subtitle;
 
-  const _PageHeaderWidget({
-    this.title,
-    this.subtitle,
-  });
+  const _PageHeaderWidget({this.title, this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -468,7 +532,9 @@ class _PageHeaderWidget extends StatelessWidget {
         Text(
           subtitle ?? "",
           style: robotoRegular.copyWith(
-            color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.7),
+            color: Theme.of(
+              context,
+            ).textTheme.bodySmall?.color?.withValues(alpha: 0.7),
           ),
         ),
         const SizedBox(height: Dimensions.paddingSizeDefault),
@@ -520,9 +586,9 @@ class _MapViewWidget extends StatelessWidget {
                   initialCameraPosition: CameraPosition(
                     target: fromAddAddress
                         ? LatLng(
-                      locationController.position.latitude,
-                      locationController.position.longitude,
-                    )
+                            locationController.position.latitude,
+                            locationController.position.longitude,
+                          )
                         : initialPosition!,
                     zoom: 16,
                   ),
@@ -538,7 +604,9 @@ class _MapViewWidget extends StatelessWidget {
                   zoomControlsEnabled: false,
                   gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
                     // This allows the map to capture all gestures
-                    Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer()),
+                    Factory<OneSequenceGestureRecognizer>(
+                      () => EagerGestureRecognizer(),
+                    ),
                   },
                   polygons: polygons,
                 ),
@@ -578,11 +646,9 @@ class _MapViewWidget extends StatelessWidget {
                       Icon(
                         Icons.location_on,
                         size: 25,
-                        color: Theme.of(context)
-                            .textTheme
-                            .bodyLarge!
-                            .color!
-                            .withValues(alpha: .6),
+                        color: Theme.of(
+                          context,
+                        ).textTheme.bodyLarge!.color!.withValues(alpha: .6),
                       ),
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                       Expanded(
@@ -632,11 +698,12 @@ class _MapViewWidget extends StatelessWidget {
                 fontSize: Dimensions.fontSizeDefault,
                 buttonText: locationController.inZone
                     ? fromAddAddress
-                    ? 'pick_address'.tr
-                    : 'pick_location'.tr
+                          ? 'pick_address'.tr
+                          : 'pick_location'.tr
                     : 'service_not_available_in_this_area'.tr,
-                onPressed: (locationController.buttonDisabled ||
-                    locationController.loading)
+                onPressed:
+                    (locationController.buttonDisabled ||
+                        locationController.loading)
                     ? null
                     : onPickLocationTap,
               ),

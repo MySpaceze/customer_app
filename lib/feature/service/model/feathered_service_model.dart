@@ -1,5 +1,4 @@
-import 'package:demandium/feature/service/model/service_model.dart';
-
+import 'package:myspaceze/feature/service/model/service_model.dart';
 
 class FeatheredCategoryModel {
   String? responseCode;
@@ -11,7 +10,9 @@ class FeatheredCategoryModel {
   FeatheredCategoryModel.fromJson(Map<String, dynamic> json) {
     responseCode = json['response_code'];
     message = json['message'];
-    content = json['content'] != null ? FeatheredCategoryContent.fromJson(json['content']) : null;
+    content = json['content'] != null
+        ? FeatheredCategoryContent.fromJson(json['content'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -35,15 +36,16 @@ class FeatheredCategoryContent {
   int? to;
   int? total;
 
-  FeatheredCategoryContent(
-      {this.currentPage,
-        this.categoryList,
-        this.firstPageUrl,
-        this.from,
-        this.lastPage,
-        this.path,
-        this.to,
-        this.total});
+  FeatheredCategoryContent({
+    this.currentPage,
+    this.categoryList,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.path,
+    this.to,
+    this.total,
+  });
 
   FeatheredCategoryContent.fromJson(Map<String, dynamic> json) {
     currentPage = json['current_page'];
@@ -94,21 +96,22 @@ class CategoryData {
   List<ServiceDiscount>? categoryDiscount;
   List<ServiceDiscount>? campaignDiscount;
 
-  CategoryData(
-      {this.id,
-        this.parentId,
-        this.name,
-        this.image,
-        this.imageFullPath,
-        this.position,
-        this.description,
-        this.isActive,
-        this.isFeatured,
-        this.createdAt,
-        this.updatedAt,
-        this.servicesByCategory,
-        this.categoryDiscount,
-        this.campaignDiscount});
+  CategoryData({
+    this.id,
+    this.parentId,
+    this.name,
+    this.image,
+    this.imageFullPath,
+    this.position,
+    this.description,
+    this.isActive,
+    this.isFeatured,
+    this.createdAt,
+    this.updatedAt,
+    this.servicesByCategory,
+    this.categoryDiscount,
+    this.campaignDiscount,
+  });
 
   CategoryData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -144,17 +147,20 @@ class CategoryData {
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     if (servicesByCategory != null) {
-      data['services_by_category'] =
-          servicesByCategory!.map((v) => v.toJson()).toList();
+      data['services_by_category'] = servicesByCategory!
+          .map((v) => v.toJson())
+          .toList();
     }
 
     if (categoryDiscount != null) {
-      data['category_discount'] =
-          categoryDiscount!.map((v) => v.toJson()).toList();
+      data['category_discount'] = categoryDiscount!
+          .map((v) => v.toJson())
+          .toList();
     }
     if (campaignDiscount != null) {
-      data['campaign_discount'] =
-          campaignDiscount!.map((v) => v.toJson()).toList();
+      data['campaign_discount'] = campaignDiscount!
+          .map((v) => v.toJson())
+          .toList();
     }
     return data;
   }

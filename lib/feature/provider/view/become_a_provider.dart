@@ -1,4 +1,4 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 class ProviderWebView extends StatefulWidget {
@@ -13,11 +13,12 @@ class _ProviderWebViewState extends State<ProviderWebView> {
 
   InAppWebViewController? webViewController;
   InAppWebViewSettings settings = InAppWebViewSettings(
-      isInspectable: kDebugMode,
-      mediaPlaybackRequiresUserGesture: false,
-      allowsInlineMediaPlayback: true,
-      iframeAllow: "camera; microphone",
-      iframeAllowFullscreen: true);
+    isInspectable: kDebugMode,
+    mediaPlaybackRequiresUserGesture: false,
+    allowsInlineMediaPlayback: true,
+    iframeAllow: "camera; microphone",
+    iframeAllowFullscreen: true,
+  );
 
   PullToRefreshController? pullToRefreshController;
   String url = "";
@@ -31,19 +32,19 @@ class _ProviderWebViewState extends State<ProviderWebView> {
     pullToRefreshController = kIsWeb
         ? null
         : PullToRefreshController(
-      settings: PullToRefreshSettings(
-        color: Colors.blue,
-      ),
-      onRefresh: () async {
-        if (defaultTargetPlatform == TargetPlatform.android) {
-          webViewController?.reload();
-        } else if (defaultTargetPlatform == TargetPlatform.iOS) {
-          webViewController?.loadUrl(
-              urlRequest:
-              URLRequest(url: await webViewController?.getUrl()));
-        }
-      },
-    );
+            settings: PullToRefreshSettings(color: Colors.blue),
+            onRefresh: () async {
+              if (defaultTargetPlatform == TargetPlatform.android) {
+                webViewController?.reload();
+              } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+                webViewController?.loadUrl(
+                  urlRequest: URLRequest(
+                    url: await webViewController?.getUrl(),
+                  ),
+                );
+              }
+            },
+          );
   }
 
   @override
@@ -57,7 +58,9 @@ class _ProviderWebViewState extends State<ProviderWebView> {
             children: [
               InAppWebView(
                 key: webViewKey,
-                initialUrlRequest: URLRequest(url: WebUri("${AppConstants.baseUrl}/provider/auth/sign-up")),
+                initialUrlRequest: URLRequest(
+                  url: WebUri("${AppConstants.baseUrl}/provider/auth/sign-up"),
+                ),
                 initialSettings: settings,
                 pullToRefreshController: pullToRefreshController,
                 onWebViewCreated: (controller) {
@@ -71,8 +74,9 @@ class _ProviderWebViewState extends State<ProviderWebView> {
                 },
                 onPermissionRequest: (controller, request) async {
                   return PermissionResponse(
-                      resources: request.resources,
-                      action: PermissionResponseAction.GRANT);
+                    resources: request.resources,
+                    action: PermissionResponseAction.GRANT,
+                  );
                 },
                 shouldOverrideUrlLoading: (controller, navigationAction) async {
                   var uri = navigationAction.request.url!;
@@ -84,12 +88,10 @@ class _ProviderWebViewState extends State<ProviderWebView> {
                     "chrome",
                     "data",
                     "javascript",
-                    "about"
+                    "about",
                   ].contains(uri.scheme)) {
                     if (await canLaunchUrl(uri)) {
-                      await launchUrl(
-                        uri,
-                      );
+                      await launchUrl(uri);
                       return NavigationActionPolicy.CANCEL;
                     }
                   }
@@ -128,7 +130,8 @@ class _ProviderWebViewState extends State<ProviderWebView> {
                   }
                 },
               ),
-              p < 0.5 ? const Center(child: CircularProgressIndicator())
+              p < 0.5
+                  ? const Center(child: CircularProgressIndicator())
                   : Container(),
             ],
           ),

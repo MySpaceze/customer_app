@@ -1,4 +1,4 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class ServiceTypesModel {
   int? id;
@@ -9,14 +9,15 @@ class ServiceTypesModel {
   String? updatedAt;
   Service? service;
 
-  ServiceTypesModel(
-      {this.id,
-        this.discountId,
-        this.discountType,
-        this.typeWiseId,
-        this.createdAt,
-        this.updatedAt,
-        this.service});
+  ServiceTypesModel({
+    this.id,
+    this.discountId,
+    this.discountType,
+    this.typeWiseId,
+    this.createdAt,
+    this.updatedAt,
+    this.service,
+  });
 
   ServiceTypesModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -25,8 +26,9 @@ class ServiceTypesModel {
     typeWiseId = json['type_wise_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    service =
-    json['service'] != null ? Service.fromJson(json['service']) : null;
+    service = json['service'] != null
+        ? Service.fromJson(json['service'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {

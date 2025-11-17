@@ -5,13 +5,12 @@ import 'dart:developer';
 
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
-import 'package:demandium/utils/core_export.dart';
-
+import 'package:myspaceze/utils/core_export.dart';
 
 class PaymentScreen extends StatefulWidget {
   final String url;
   final String? fromPage;
-  const PaymentScreen({super.key, required this.url,this.fromPage});
+  const PaymentScreen({super.key, required this.url, this.fromPage});
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -28,8 +27,7 @@ class PaymentScreenState extends State<PaymentScreen> {
   void initState() {
     super.initState();
     selectedUrl = widget.url;
-    _initData(widget.fromPage ?? "" );
-
+    _initData(widget.fromPage ?? "");
 
     log(widget.url);
   }
@@ -37,46 +35,64 @@ class PaymentScreenState extends State<PaymentScreen> {
   void _initData(String fromPage) async {
     browser = MyInAppBrowser(fromPage: fromPage);
 
-    if(GetPlatform.isAndroid){
+    if (GetPlatform.isAndroid) {
       await InAppWebViewController.setWebContentsDebuggingEnabled(kDebugMode);
 
-    bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
-    bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
+      bool swAvailable = await WebViewFeature.isFeatureSupported(
+        WebViewFeature.SERVICE_WORKER_BASIC_USAGE,
+      );
+      bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(
+        WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST,
+      );
 
       if (swAvailable && swInterceptAvailable) {
-        ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
-        await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
-          shouldInterceptRequest: (request) async {
-            if (kDebugMode) {
-              print(request);
-            }
-            return null;
-          },
-        ));
+        ServiceWorkerController serviceWorkerController =
+            ServiceWorkerController.instance();
+        await serviceWorkerController.setServiceWorkerClient(
+          ServiceWorkerClient(
+            shouldInterceptRequest: (request) async {
+              if (kDebugMode) {
+                print(request);
+              }
+              return null;
+            },
+          ),
+        );
       }
     }
 
     await browser.openUrlRequest(
       urlRequest: URLRequest(url: WebUri(selectedUrl!)),
       settings: InAppBrowserClassSettings(
-        webViewSettings: InAppWebViewSettings(useShouldOverrideUrlLoading: true, useOnLoadResource: true),
-        browserSettings: InAppBrowserSettings(hideUrlBar: true, hideToolbarTop: GetPlatform.isAndroid),
+        webViewSettings: InAppWebViewSettings(
+          useShouldOverrideUrlLoading: true,
+          useOnLoadResource: true,
+        ),
+        browserSettings: InAppBrowserSettings(
+          hideUrlBar: true,
+          hideToolbarTop: GetPlatform.isAndroid,
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.primary,
-      appBar: CustomAppBar(title: 'payment'.tr,),
+      appBar: CustomAppBar(title: 'payment'.tr),
       body: Center(
         child: Stack(
           children: [
-            _isLoading ? Center(
-              child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.primary)),
-            ) : const SizedBox.shrink(),
+            _isLoading
+                ? Center(
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink(),
           ],
         ),
       ),
@@ -87,7 +103,7 @@ class PaymentScreenState extends State<PaymentScreen> {
 class MyInAppBrowser extends InAppBrowser {
   final String fromPage;
 
-  MyInAppBrowser({required  this.fromPage});
+  MyInAppBrowser({required this.fromPage});
 
   bool _canRedirect = true;
 
@@ -135,7 +151,7 @@ class MyInAppBrowser extends InAppBrowser {
 
   @override
   void onExit() {
-    if(_canRedirect) {
+    if (_canRedirect) {
       showDialog(
         context: Get.context!,
         barrierDismissible: false,
@@ -149,7 +165,6 @@ class MyInAppBrowser extends InAppBrowser {
           );
         },
       );
-
     }
 
     if (kDebugMode) {
@@ -158,7 +173,9 @@ class MyInAppBrowser extends InAppBrowser {
   }
 
   @override
-  Future<NavigationActionPolicy> shouldOverrideUrlLoading(navigationAction) async {
+  Future<NavigationActionPolicy> shouldOverrideUrlLoading(
+    navigationAction,
+  ) async {
     if (kDebugMode) {
       print("\n\nOverride ${navigationAction.request.url}\n\n");
     }
@@ -166,8 +183,7 @@ class MyInAppBrowser extends InAppBrowser {
   }
 
   @override
-  void onLoadResource(resource) {
-  }
+  void onLoadResource(resource) {}
 
   @override
   void onConsoleMessage(consoleMessage) {
@@ -185,11 +201,19 @@ class MyInAppBrowser extends InAppBrowser {
       print("inside_page_redirect");
     }
     printLog("url:$url");
-    if(_canRedirect) {
-      bool isSuccess = url.contains('success') && url.contains(AppConstants.baseUrl) && url.contains("flag");
-      bool isFailed = url.contains('fail') && url.contains(AppConstants.baseUrl) && url.contains("flag");
-      bool isCancel = url.contains('cancel') && url.contains(AppConstants.baseUrl) && url.contains("flag");
-
+    if (_canRedirect) {
+      bool isSuccess =
+          url.contains('success') &&
+          url.contains(AppConstants.baseUrl) &&
+          url.contains("flag");
+      bool isFailed =
+          url.contains('fail') &&
+          url.contains(AppConstants.baseUrl) &&
+          url.contains("flag");
+      bool isCancel =
+          url.contains('cancel') &&
+          url.contains(AppConstants.baseUrl) &&
+          url.contains("flag");
 
       if (kDebugMode) {
         print('This_called_1::::$url');
@@ -200,55 +224,75 @@ class MyInAppBrowser extends InAppBrowser {
       }
 
       if (isSuccess) {
-        if(fromPage == "checkout"){
-
+        if (fromPage == "checkout") {
           String token = StringParser.parseString(url, "token");
           Get.find<CartController>().getCartListFromServer();
           Get.back();
 
-          Get.offNamed(RouteHelper.getCheckoutRoute(RouteHelper.checkout,'complete','null',token: token));
-        }else if(fromPage=="custom-checkout"){
+          Get.offNamed(
+            RouteHelper.getCheckoutRoute(
+              RouteHelper.checkout,
+              'complete',
+              'null',
+              token: token,
+            ),
+          );
+        } else if (fromPage == "custom-checkout") {
           Get.offNamed(RouteHelper.getOrderSuccessRoute('success'));
-        } else if(fromPage == "add-fund"){
+        } else if (fromPage == "add-fund") {
           Get.back();
           String uuid = const Uuid().v1();
-          Get.offNamed(RouteHelper.getMyWalletScreen(flag : 'success', token: uuid));
-        }else if(fromPage == "switch-payment-method"){
+          Get.offNamed(
+            RouteHelper.getMyWalletScreen(flag: 'success', token: uuid),
+          );
+        } else if (fromPage == "switch-payment-method") {
           Get.back();
-          customSnackBar('your_payment_confirm_successfully'.tr, toasterTitle: 'payment_status'.tr, type: ToasterMessageType.success, duration: 4);
-        }
-        else if(fromPage == "repeat-booking"){
+          customSnackBar(
+            'your_payment_confirm_successfully'.tr,
+            toasterTitle: 'payment_status'.tr,
+            type: ToasterMessageType.success,
+            duration: 4,
+          );
+        } else if (fromPage == "repeat-booking") {
           Get.back();
 
           String? subBookingId;
           String? token = StringParser.parseString(url, "token");
 
-          try{
-            subBookingId = StringParser.parseString(utf8.decode(base64Url.decode(token)), "booking_repeat_id");
-          }catch(e){
+          try {
+            subBookingId = StringParser.parseString(
+              utf8.decode(base64Url.decode(token)),
+              "booking_repeat_id",
+            );
+          } catch (e) {
             if (kDebugMode) {
               print(e);
             }
           }
-          if(subBookingId !=null){
-            Get.find<BookingDetailsController>().getSubBookingDetails(bookingId: subBookingId);
+          if (subBookingId != null) {
+            Get.find<BookingDetailsController>().getSubBookingDetails(
+              bookingId: subBookingId,
+            );
           }
-          customSnackBar("paid_successfully".tr, type: ToasterMessageType.success);
+          customSnackBar(
+            "paid_successfully".tr,
+            type: ToasterMessageType.success,
+          );
         }
       } else if (isFailed || isCancel) {
-        if(fromPage=="add-fund"){
-          Get.offNamed(RouteHelper.getMyWalletScreen(flag : 'failed'));
-        }else if(fromPage == "repeat-booking"){
+        if (fromPage == "add-fund") {
+          Get.offNamed(RouteHelper.getMyWalletScreen(flag: 'failed'));
+        } else if (fromPage == "repeat-booking") {
           Get.back();
-          customSnackBar("payment_failed_try_again".tr, type: ToasterMessageType.error, showDefaultSnackBar: false);
-        }else{
+          customSnackBar(
+            "payment_failed_try_again".tr,
+            type: ToasterMessageType.error,
+            showDefaultSnackBar: false,
+          );
+        } else {
           Get.offNamed(RouteHelper.getOrderSuccessRoute('fail'));
         }
       }
     }
   }
 }
-
-
-
-

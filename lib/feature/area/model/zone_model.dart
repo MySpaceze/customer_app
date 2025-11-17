@@ -1,4 +1,4 @@
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 class ZoneModel {
   String? id;
@@ -8,8 +8,14 @@ class ZoneModel {
   String? createdAt;
   String? updatedAt;
 
-
-  ZoneModel({this.id, this.name, this.formattedCoordinates, this.status, this.createdAt, this.updatedAt});
+  ZoneModel({
+    this.id,
+    this.name,
+    this.formattedCoordinates,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   ZoneModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -23,7 +29,6 @@ class ZoneModel {
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-
   }
 
   Map<String, dynamic> toJson() {
@@ -31,7 +36,9 @@ class ZoneModel {
     data['id'] = id;
     data['name'] = name;
     if (formattedCoordinates != null) {
-      data['formatted_coordinates'] = formattedCoordinates!.map((v) => v.toJson()).toList();
+      data['formatted_coordinates'] = formattedCoordinates!
+          .map((v) => v.toJson())
+          .toList();
     }
     data['status'] = status;
     data['created_at'] = createdAt;
@@ -39,5 +46,3 @@ class ZoneModel {
     return data;
   }
 }
-
-

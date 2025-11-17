@@ -1,4 +1,4 @@
-import 'package:demandium/feature/category/model/category_model.dart';
+import 'package:myspaceze/feature/category/model/category_model.dart';
 
 class CategoryTypesModel {
   int? id;
@@ -9,14 +9,15 @@ class CategoryTypesModel {
   String? updatedAt;
   CategoryModel? category;
 
-  CategoryTypesModel(
-      {this.id,
-        this.discountId,
-        this.discountType,
-        this.typeWiseId,
-        this.createdAt,
-        this.updatedAt,
-        this.category});
+  CategoryTypesModel({
+    this.id,
+    this.discountId,
+    this.discountType,
+    this.typeWiseId,
+    this.createdAt,
+    this.updatedAt,
+    this.category,
+  });
 
   CategoryTypesModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];

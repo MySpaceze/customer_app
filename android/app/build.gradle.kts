@@ -13,12 +13,12 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.sixamtech.demandium.user"
+    namespace = "com.sixamtech.myspaceze.user"
     compileSdk = 36
 
     defaultConfig {
         multiDexEnabled = true
-        applicationId = "com.sixamtech.demandium.user"
+        applicationId = "com.sixamtech.myspaceze.user"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = flutter.versionCode

@@ -1,9 +1,7 @@
-
-import 'package:demandium/utils/core_export.dart';
+import 'package:myspaceze/utils/core_export.dart';
 
 extension ContextInfo on BuildContext {
   ThemeData get theme => Theme.of(this);
-  CustomThemeColors get customThemeColors => theme.extension<CustomThemeColors>()!;
-
-
+  CustomThemeColors get customThemeColors =>
+      theme.extension<CustomThemeColors>()!;
 }
