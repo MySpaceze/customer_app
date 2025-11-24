@@ -41,6 +41,20 @@ class AddressModel {
         this.availableServiceCountInZone
       });
 
+
+    String? get formattedAddress {
+    String h = house?.isNotEmpty == true ? "House $house" : "";
+    String f = floor?.isNotEmpty == true ? "Floor $floor" : "";
+
+    // Combine house & floor
+    String prefix = [h, f].where((e) => e.isNotEmpty).join(", ");
+
+    if (prefix.isEmpty) return address;
+    if (address == null || address!.isEmpty) return prefix;
+
+    return "$prefix, ${address!}";
+  }
+
   AddressModel.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
     userId = json['user_id'];

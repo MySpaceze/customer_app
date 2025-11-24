@@ -52,7 +52,7 @@ class AddressAppBar extends StatelessWidget implements PreferredSizeWidget {
                           if (locationController.getUserAddress() != null)
                             Flexible(
                               child: Text(
-                                locationController.getUserAddress()!.address!,
+                                locationController.getUserAddress()!.formattedAddress!,
                                 style: robotoMedium.copyWith(
                                   color: Colors.white,
                                   fontSize: Dimensions.fontSizeSmall,

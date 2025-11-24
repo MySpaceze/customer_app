@@ -274,7 +274,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
   void _onPickLocationTap() {
     final locationController = Get.find<LocationController>();
     if (locationController.pickPosition.latitude != 0 &&
-        locationController.pickAddress.address!.isNotEmpty) {
+        locationController.pickAddress.formattedAddress!.isNotEmpty) {
       if (widget.fromAddAddress!) {
         if (widget.googleMapController != null) {
           widget.googleMapController!.moveCamera(
@@ -653,7 +653,7 @@ class _MapViewWidget extends StatelessWidget {
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                       Expanded(
                         child: Text(
-                          locationController.pickAddress.address ?? "",
+                          locationController.pickAddress.formattedAddress ?? "",
                           style: robotoRegular.copyWith(
                             fontSize: Dimensions.fontSizeLarge,
                           ),

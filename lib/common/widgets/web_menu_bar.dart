@@ -92,7 +92,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                                   child: Text(
                                     locationController
                                             .getUserAddress()
-                                            ?.address ??
+                                            ?.formattedAddress ??
                                         "",
                                     style: robotoRegular.copyWith(
                                       color: Theme.of(

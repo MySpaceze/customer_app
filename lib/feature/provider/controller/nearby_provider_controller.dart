@@ -303,7 +303,7 @@ class NearbyProviderController extends GetxController implements GetxService {
             infoWindow: InfoWindow(
               title: "my_location".tr,
               snippet:
-                  Get.find<LocationController>().getUserAddress()?.address ??
+                  Get.find<LocationController>().getUserAddress()?.formattedAddress ??
                   "",
             ),
             icon: currentLocationIcon,
@@ -389,7 +389,7 @@ class NearbyProviderController extends GetxController implements GetxService {
         infoWindow: InfoWindow(
           title: "my_location".tr,
           snippet:
-              Get.find<LocationController>().getUserAddress()?.address ?? "",
+              Get.find<LocationController>().getUserAddress()?.formattedAddress ?? "",
         ),
         icon: GetPlatform.isIOS
             ? BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen)
@@ -454,7 +454,7 @@ class NearbyProviderController extends GetxController implements GetxService {
         infoWindow: InfoWindow(
           title: "my_location".tr,
           snippet:
-              Get.find<LocationController>().getUserAddress()?.address ?? "",
+              Get.find<LocationController>().getUserAddress()?.formattedAddress ?? "",
         ),
         icon: GetPlatform.isIOS
             ? BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen)

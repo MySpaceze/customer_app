@@ -164,7 +164,7 @@ class _NearByProviderMapViewState extends State<NearByProviderMapView> {
                                     null &&
                                 locationController.pickAddress.address != "") {
                               pickedAddress =
-                                  locationController.pickAddress.address;
+                                  locationController.pickAddress.formattedAddress;
                             } else if (nearbyProviderController
                                     .selectedProviderIndex !=
                                 -1) {
@@ -175,7 +175,7 @@ class _NearByProviderMapViewState extends State<NearByProviderMapView> {
                             } else {
                               pickedAddress = Get.find<LocationController>()
                                   .getUserAddress()
-                                  ?.address;
+                                  ?.formattedAddress;
                             }
 
                             return Positioned(
@@ -496,7 +496,7 @@ class ExploreProviderShimmerWidget extends StatelessWidget {
                             ),
                             Expanded(
                               child: Text(
-                                locationController.pickAddress.address ?? "",
+                                locationController.pickAddress.formattedAddress ?? "",
                                 style: robotoRegular.copyWith(
                                   fontSize: Dimensions.fontSizeLarge,
                                 ),

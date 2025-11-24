@@ -225,7 +225,7 @@ class LocationController extends GetxController implements GetxService {
       longitude: myPosition.longitude.toString(),
       addressType: 'others',
       zoneId: responseModel.isSuccess ? responseModel.zoneIds : '',
-      address: address.address ?? "",
+      address: address.formattedAddress ?? "",
       country: address.country ?? "",
       house: address.house ?? "",
       street: address.street ?? "",

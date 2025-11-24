@@ -144,7 +144,8 @@ class ChooseServiceLocationWidget extends StatelessWidget {
                           ),
                         ),
 
-                        Expanded(
+                        // TO-DO Removed Provider location as not Required
+                        /*Expanded(
                           child: InkWell(
                             onTap: () {
                               locationController
@@ -165,7 +166,7 @@ class ChooseServiceLocationWidget extends StatelessWidget {
                               ],
                             ),
                           ),
-                        ),
+                        ),*/
                       ],
                     ),
                   ),

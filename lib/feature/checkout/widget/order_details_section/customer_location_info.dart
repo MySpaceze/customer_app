@@ -104,8 +104,8 @@ class CustomerLocationInfo extends StatelessWidget {
                             ),
                           ),
 
-                        if (addressModel.address != null &&
-                            addressModel.address != "")
+                        if (addressModel.formattedAddress != null &&
+                            addressModel.formattedAddress != "")
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -118,7 +118,7 @@ class CustomerLocationInfo extends StatelessWidget {
                               const SizedBox(width: 3),
                               Expanded(
                                 child: Text(
-                                  addressModel.address ?? "",
+                                  addressModel.formattedAddress ?? "",
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: robotoRegular.copyWith(

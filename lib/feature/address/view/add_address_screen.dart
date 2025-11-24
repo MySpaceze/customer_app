@@ -73,7 +73,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   }
 
   Future<void> setControllerData() async {
-    _serviceAddressController.text = widget.address?.address ?? "";
+    _serviceAddressController.text = widget.address?.formattedAddress ?? "";
     _contactPersonNameController.text = widget.address?.contactPersonName ?? '';
 
     String numberAfterValidation = PhoneVerificationHelper.isPhoneValid(
@@ -513,7 +513,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
           focusNode: _serviceAddressNode,
           nextFocus: _houseNode,
           controller: _serviceAddressController
-            ..text = locationController.address.address ?? "",
+            ..text = locationController.address.formattedAddress ?? "",
           onChanged: (text) => locationController.setPlaceMark(address: text),
           onValidate: (String? value) {
             if (value == null || value.isEmpty) {

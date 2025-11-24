@@ -87,11 +87,18 @@ dev_dependencies:
   drift_dev: ^2.25.0
   build_runner: ^2.4.13
   flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.4.0
 
 flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/icon/app_icon.png"
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/icon/app_icon.png
+  android: true
+  ios: true
 
 flutter:
   uses-material-design: true
@@ -102,6 +109,7 @@ flutter:
     - assets/json/
     - assets/map/
     - assets/
+    - assets/icon/
 
   fonts:
     - family: Ubuntu

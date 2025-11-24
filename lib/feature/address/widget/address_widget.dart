@@ -120,7 +120,7 @@ class AddressWidget extends StatelessWidget {
 
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       Text(
-                        address.address ?? "",
+                        address.formattedAddress ?? "",
                         style: robotoRegular.copyWith(
                           fontSize: Dimensions.fontSizeExtraSmall,
                           color: Theme.of(context).disabledColor,

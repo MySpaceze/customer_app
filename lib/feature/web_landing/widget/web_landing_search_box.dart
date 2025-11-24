@@ -380,9 +380,9 @@ class _WebLandingSearchSectionState extends State<WebLandingSearchSection> {
                                                                       true,
                                                                 );
                                                         controller.text =
-                                                            _address!.address!;
+                                                            _address!.formattedAddress!;
                                                         _controller.text =
-                                                            _address!.address!;
+                                                            _address!.formattedAddress!;
                                                         _isActiveCurrentLocation =
                                                             true;
                                                         Get.back();
