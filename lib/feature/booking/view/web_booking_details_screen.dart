@@ -280,7 +280,7 @@ class WebBookingDetailsSection extends StatelessWidget {
 
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                      Row(
+                      /*Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           bookingDetails.provider != null
@@ -462,7 +462,7 @@ class WebBookingDetailsSection extends StatelessWidget {
                                 )
                               : const SizedBox(),
                         ],
-                      ),
+                      ),*/
                     ],
                   ),
                 ),

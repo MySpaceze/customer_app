@@ -87,7 +87,7 @@ class BookingDetailsSection extends StatelessWidget {
                         const SizedBox(height: Dimensions.paddingSizeLarge),
                         BookingSummeryWidget(bookingDetails: bookingDetails),
 
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
+                        /*const SizedBox(height: Dimensions.paddingSizeLarge),
                         bookingDetails.provider != null
                             ? ProviderInfo(provider: bookingDetails.provider!)
                             : const SizedBox(),
@@ -98,7 +98,7 @@ class BookingDetailsSection extends StatelessWidget {
                                 user: bookingDetails.serviceman!.user!,
                               )
                             : const SizedBox(),
-                        const SizedBox(height: Dimensions.paddingSizeDefault),
+                        const SizedBox(height: Dimensions.paddingSizeDefault),*/
 
                         bookingDetails.photoEvidenceFullPath != null &&
                                 bookingDetails.photoEvidenceFullPath!.isNotEmpty

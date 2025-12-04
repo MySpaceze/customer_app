@@ -192,7 +192,7 @@ class _CategorySubCategoryScreenState extends State<CategorySubCategoryScreen> {
                                                               context,
                                                             )
                                                           ? 40
-                                                          : 30,
+                                                          : 40,
                                                       width:
                                                           ResponsiveHelper.isDesktop(
                                                             context,
@@ -202,7 +202,7 @@ class _CategorySubCategoryScreenState extends State<CategorySubCategoryScreen> {
                                                               context,
                                                             )
                                                           ? 40
-                                                          : 30,
+                                                          : 40,
                                                       image:
                                                           '${categoryController.categoryList![index].imageFullPath}',
                                                     ),

@@ -4,18 +4,20 @@ import 'package:flutter/material.dart';
 ThemeData light = ThemeData(
   useMaterial3: false,
   fontFamily: 'Roboto',
-  primaryColor: const Color(0xFF4153B3),
-  primaryColorLight: const Color(0xFFECEDF7),
-  primaryColorDark: const Color(0xff34428F),
-  secondaryHeaderColor: const Color(0xFF758493),
+  primaryColor: const Color(0xFF5E2979),
+  primaryColorLight: const Color(0xFFA46BBC),
+  primaryColorDark: const Color(0xFF43195A),
 
-  disabledColor: const Color(0xFF8797AB),
+  secondaryHeaderColor: const Color(0xFF8F729E),
+
+  disabledColor: const Color(0xFFC7B8CF),
   scaffoldBackgroundColor: const Color(0xFFFFFFFF),
   brightness: Brightness.light,
-  hintColor: const Color(0xFFA4A4A4),
-  focusColor: const Color(0xFFFFF9E5),
-  hoverColor: const Color(0xFFF8FAFC),
-  shadowColor: const Color(0xFFE6E5E5),
+  hintColor: const Color(0xFFAB9FB1),
+  focusColor: const Color(0xFFF7E8FF),
+  hoverColor: const Color(0xFFF4EFF8),
+  shadowColor: const Color(0xFFE6E0EA),
+
   cardColor: Colors.white,
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(foregroundColor: const Color(0xFF036FBE)),
@@ -23,7 +25,7 @@ ThemeData light = ThemeData(
   extensions: <ThemeExtension<CustomThemeColors>>[CustomThemeColors.light()],
 
   colorScheme: const ColorScheme.light(
-    primary: Color(0xFF4153B3),
+    primary: Color(0xFF5E2979),
     secondary: Color(0xFFFF9900),
     onSecondary: Color(0xFFffda6d),
     tertiary: Color(0xFFd35221),

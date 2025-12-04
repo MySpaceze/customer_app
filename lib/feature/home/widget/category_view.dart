@@ -54,7 +54,7 @@ class CategoryView extends StatelessWidget {
                                     ? 10
                                     : ResponsiveHelper.isTab(context)
                                     ? 6
-                                    : 4,
+                                    : 3,
                                 crossAxisSpacing: Dimensions.paddingSizeSmall,
                                 mainAxisSpacing: Dimensions.paddingSizeSmall,
                                 childAspectRatio:
@@ -72,7 +72,7 @@ class CategoryView extends StatelessWidget {
                               ? 12
                               : ResponsiveHelper.isMobile(context) &&
                                     categoryController.categoryList!.length > 8
-                              ? 8
+                              ? 9
                               : categoryController.categoryList!.length,
                           itemBuilder: (context, index) {
                             return TextHover(
