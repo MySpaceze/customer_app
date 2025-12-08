@@ -43,8 +43,8 @@ class AddressModel {
 
 
     String? get formattedAddress {
-    String h = house?.isNotEmpty == true ? "House $house" : "";
-    String f = floor?.isNotEmpty == true ? "Floor $floor" : "";
+    String h = house?.isNotEmpty == true ? "$house" : "";
+    String f = floor?.isNotEmpty == true ? "$floor" : "";
 
     // Combine house & floor
     String prefix = [h, f].where((e) => e.isNotEmpty).join(", ");

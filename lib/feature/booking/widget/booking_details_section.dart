@@ -149,7 +149,7 @@ class BookingDetailsSection extends StatelessWidget {
                                             .bookingDetailsContent!
                                             .bookingStatus ==
                                         'ongoing')
-                            ? FloatingActionButton(
+                            ? const SizedBox()/*FloatingActionButton(
                                 hoverColor: Colors.transparent,
                                 elevation: 0.0,
                                 backgroundColor: Theme.of(
@@ -181,7 +181,7 @@ class BookingDetailsSection extends StatelessWidget {
                                   Icons.message_rounded,
                                   color: Theme.of(context).primaryColorLight,
                                 ),
-                              )
+                              )*/
                             : const SizedBox(),
                       ],
                     ),
